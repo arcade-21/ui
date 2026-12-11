@@ -74,20 +74,51 @@ textarea {
 }
 
 .page-head {
+	position: relative;
 	display: grid;
+	align-content: center;
 	justify-items: center;
 	gap: 28px;
 	max-width: 760px;
+	min-height: calc(100vh - 64px);
+	min-height: calc(100svh - 64px);
 	margin: 0 auto;
-	padding: 20px 0 12px;
+	padding: 20px 0 96px;
 	text-align: center;
-	animation: rise-in 700ms var(--pix-spring) both;
+	animation: rise-in 700ms var(--pix-spring) backwards;
+}
+
+.scroll-cue {
+	position: absolute;
+	right: 0;
+	bottom: 28px;
+	left: 0;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	color: var(--pix-gold);
+	font-size: 0.72rem;
+	letter-spacing: 0.18em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.scroll-cue span {
+	display: inline-block;
+	animation: cue-bob 1.8s ease-in-out infinite;
+}
+
+.scroll-cue:hover {
+	color: var(--pix-text);
 }
 
 .logo {
 	display: block;
 	width: min(322px, 100%);
 	height: auto;
+	filter: drop-shadow(0 0 40px rgba(243, 185, 88, 0.3))
+		drop-shadow(0 0 80px rgba(243, 185, 88, 0.16));
 }
 
 .eyebrow {
@@ -111,7 +142,7 @@ textarea {
 .section {
 	display: grid;
 	gap: 24px;
-	animation: rise-in 700ms var(--pix-spring) both;
+	animation: rise-in 700ms var(--pix-spring) backwards;
 }
 
 .section:nth-of-type(1) {
@@ -138,18 +169,6 @@ textarea {
 	gap: 16px;
 }
 
-.section-index {
-	display: inline-block;
-	margin-right: 12px;
-	padding: 0 7px;
-	background: var(--pix-outline);
-	color: var(--pix-gold);
-	font-size: 0.75em;
-	letter-spacing: 0.1em;
-	font-weight: 700;
-	vertical-align: 2px;
-}
-
 /* ------------------------------------------------------------------ */
 /* Layout utils                                                        */
 /* ------------------------------------------------------------------ */
@@ -172,6 +191,66 @@ textarea {
 	align-items: start;
 	gap: 24px;
 	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.install-grid {
+	display: grid;
+	align-items: stretch;
+	gap: 24px;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.install-grid .demo-item,
+.install-grid .box {
+	height: 100%;
+}
+
+.code-block {
+	margin: 0;
+	padding: 14px 16px;
+	overflow-x: auto;
+	border: 1px solid rgba(168, 184, 186, 0.18);
+	background: #121b1d;
+	color: var(--pix-text);
+	font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono",
+		monospace;
+	font-size: 0.78rem;
+	line-height: 1.6;
+	white-space: pre;
+}
+
+.foot-links a {
+	color: var(--pix-gold);
+	text-decoration: none;
+	transition: color 120ms ease;
+}
+
+.foot-links a:hover {
+	color: var(--pix-text);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.page-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px 24px;
+	padding-top: 24px;
+	border-top: 2px solid rgba(168, 184, 186, 0.18);
+	color: var(--pix-muted);
+	font-size: 0.85rem;
+}
+
+.foot-note {
+	margin: 0;
+}
+
+.foot-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 18px;
 }
 
 .copy {
@@ -277,14 +356,36 @@ textarea {
 	}
 }
 
+@keyframes cue-bob {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(4px);
+	}
+}
+
 /* ------------------------------------------------------------------ */
 /* Small screens                                                       */
 /* ------------------------------------------------------------------ */
+
+@media (max-width: 720px) {
+	.install-grid {
+		grid-template-columns: 1fr;
+	}
+}
 
 @media (max-width: 560px) {
 	.page {
 		gap: 48px;
 		padding: 40px 16px 72px;
+	}
+
+	.page-head {
+		min-height: calc(100vh - 40px);
+		min-height: calc(100svh - 40px);
+		padding-bottom: 84px;
 	}
 
 	.btn {
@@ -298,7 +399,8 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
 	.page-head,
-	.section {
+	.section,
+	.scroll-cue span {
 		animation: none !important;
 	}
 

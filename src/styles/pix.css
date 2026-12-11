@@ -260,6 +260,28 @@
 	text-transform: uppercase;
 }
 
+.section-heading {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.section-heading-index {
+	display: inline-block;
+	flex: none;
+	padding: 0 7px;
+	background: var(--pix-outline);
+	color: var(--pix-gold);
+	font-size: 0.75em;
+	letter-spacing: 0.1em;
+	line-height: 1.2;
+	font-weight: 700;
+	text-shadow:
+		0 0 6px rgba(243, 185, 88, 0.65),
+		0 0 16px rgba(243, 185, 88, 0.4),
+		0 0 30px rgba(243, 185, 88, 0.2);
+}
+
 /* ------------------------------------------------------------------ */
 /* Buttons                                                             */
 /* ------------------------------------------------------------------ */
@@ -577,13 +599,15 @@
 	--pix-hard: var(--pix-outline);
 	--pix-drop: 8px;
 
-	position: absolute;
-	z-index: 20;
-	top: calc(100% + 10px);
-	left: 0;
-	width: 100%;
+	position: fixed;
+	inset: auto;
+	z-index: 100;
+	max-height: calc(100vh - 24px);
 	margin: 0;
 	padding: 4px;
+	overflow-y: auto;
+	border: 0;
+	color: var(--pix-text);
 	list-style: none;
 	transform-origin: top center;
 	animation: pix-dropdown-in 240ms var(--pix-spring) both;

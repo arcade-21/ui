@@ -1,6 +1,6 @@
 /** @format */
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type {
 	ButtonHTMLAttributes,
 	HTMLAttributes,
@@ -135,6 +135,29 @@ export function Heading({
 			)}
 			{...props}
 		/>
+	);
+}
+
+type SectionHeadingProps = Omit<HeadingProps, "variant"> & {
+	index: ReactNode;
+};
+
+export function SectionHeading({
+	index,
+	level = 2,
+	className,
+	children,
+	...props
+}: SectionHeadingProps) {
+	return (
+		<Heading
+			level={level}
+			className={cx("section-heading", className)}
+			{...props}
+		>
+			<span className="section-heading-index">{index}</span>
+			{children}
+		</Heading>
 	);
 }
 
@@ -314,6 +337,8 @@ export function CustomSelect({
 	const [open, setOpen] = useState(false);
 	const [active, setActive] = useState(0);
 	const rootRef = useRef<HTMLDivElement>(null);
+	const buttonRef = useRef<HTMLButtonElement>(null);
+	const listRef = useRef<HTMLUListElement>(null);
 	const id = useId();
 	const selected = options.find((option) => option.value === value);
 
@@ -326,6 +351,60 @@ export function CustomSelect({
 
 		document.addEventListener("pointerdown", onPointerDown);
 		return () => document.removeEventListener("pointerdown", onPointerDown);
+	}, [open]);
+
+	// Render the list in the top layer so no ancestor stacking context or
+	// overflow container can paint over it.
+	useLayoutEffect(() => {
+		if (!open) return;
+		const list = listRef.current;
+		if (!list) return;
+
+		const position = () => {
+			const button = buttonRef.current;
+			if (!button) return;
+
+			const rect = button.getBoundingClientRect();
+			const gap = 10;
+			const padding = 12;
+			const spaceBelow = window.innerHeight - rect.bottom - gap - padding;
+			const spaceAbove = rect.top - gap - padding;
+			const openAbove = spaceBelow < 180 && spaceAbove > spaceBelow;
+
+			list.style.left = `${rect.left}px`;
+			list.style.width = `${rect.width}px`;
+			list.style.maxHeight = `${Math.max(120, openAbove ? spaceAbove : spaceBelow)}px`;
+
+			if (openAbove) {
+				list.style.top = "auto";
+				list.style.bottom = `${window.innerHeight - rect.top + gap}px`;
+			} else {
+				list.style.bottom = "auto";
+				list.style.top = `${rect.bottom + gap}px`;
+			}
+		};
+
+		position();
+		if (typeof list.showPopover === "function") {
+			try {
+				list.showPopover();
+			} catch {
+				// Already open or the element is not connected yet.
+			}
+		}
+
+		window.addEventListener("resize", position);
+		window.addEventListener("scroll", position, true);
+		return () => {
+			window.removeEventListener("resize", position);
+			window.removeEventListener("scroll", position, true);
+			if (
+				typeof list.hidePopover === "function" &&
+				list.matches(":popover-open")
+			) {
+				list.hidePopover();
+			}
+		};
 	}, [open]);
 
 	const openList = () => {
@@ -391,6 +470,7 @@ export function CustomSelect({
 			)}
 			<div className="cselect-control">
 				<button
+					ref={buttonRef}
 					type="button"
 					className="pixel input cselect-button"
 					role="combobox"
@@ -418,6 +498,8 @@ export function CustomSelect({
 
 				{open && (
 					<ul
+						ref={listRef}
+						popover="manual"
 						className="pixel cselect-list"
 						id={`${id}-list`}
 						role="listbox"

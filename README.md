@@ -67,6 +67,7 @@ classes for your own components.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | `Box`          | `tone?: "default" \| "inverted"`, `accent?: "blue" \| "red" \| "gold" \| "green" \| "purple"`, plus all `<div>` props           |
 | `Heading`      | `level?: 1 \| 2 \| 3 \| 4`, `variant?: "display" \| "eyebrow"`                                                                  |
+| `SectionHeading` | `index: ReactNode`, `level?: 1 \| 2 \| 3 \| 4`                                                                                |
 | `Button`       | `variant?: "default" \| "primary" \| "gold"`, `icon?`, `iconRight?`                                                              |
 | `IconButton`   | `label: string` (required), `icon: ReactNode`, plus all `Button` props                                                          |
 | `Input`        | `label?`, `hint?`, `error?`, `icon?`, plus all `<input>` props                                                                  |
@@ -75,7 +76,8 @@ classes for your own components.
 | `Checkbox`     | `label: ReactNode`, plus all `<input type="checkbox">` props                                                                    |
 | `Radio`        | `label: ReactNode`, plus all `<input type="radio">` props                                                                       |
 
-`Option` is `{ value: string; label: string }`.
+`Option` is `{ value: string; label: string }`. `SectionHeading` renders a
+numbered title such as `<SectionHeading index="01">Buttons</SectionHeading>`.
 
 Icons are exported as small SVG components: `PlusIcon`, `SearchIcon`,
 `ArrowRightIcon`, `ChevronDownIcon`, `CheckIcon`, and `TrashIcon`. Each accepts

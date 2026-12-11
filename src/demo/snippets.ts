@@ -153,4 +153,17 @@ export function FruitPicker() {
 <Radio name="size" value="s" label="Small" />
 <Radio name="size" value="m" label="Medium" defaultChecked />
 <Radio name="size" value="l" label="Large" />`,
+
+	install: "npm install @nicked-nicky/pix",
+
+	usage: `import "@nicked-nicky/pix/styles.css";
+import { Box, Button } from "@nicked-nicky/pix";
+
+export function Example() {
+  return (
+    <Box accent="gold">
+      <Button variant="gold">Cash out</Button>
+    </Box>
+  );
+}`,
 };
