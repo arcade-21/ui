@@ -1,6 +1,6 @@
 {
   "name": "@nicked-nicky/pix",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A springy, colorful pixel UI kit for React with a Balatro-inspired palette.",
   "license": "MIT",
   "type": "module",
