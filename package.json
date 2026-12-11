@@ -1,7 +1,7 @@
 {
-  "name": "@stella-componente/pix",
+  "name": "@nicked-nicky/pix",
   "version": "1.0.0",
-  "description": "Stella-Componente — Pix. A springy, colorful pixel UI kit for React with a Balatro-inspired palette.",
+  "description": "A springy, colorful pixel UI kit for React with a Balatro-inspired palette.",
   "license": "MIT",
   "type": "module",
   "keywords": [
@@ -18,11 +18,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stella-componente/pix.git"
+    "url": "git+https://github.com/nicked-nicky/pix.git"
   },
-  "homepage": "https://stella-componente.github.io/pix/",
+  "homepage": "https://nicked-nicky.github.io/pix/",
   "bugs": {
-    "url": "https://github.com/stella-componente/pix/issues"
+    "url": "https://github.com/nicked-nicky/pix/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",

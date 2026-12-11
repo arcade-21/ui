@@ -12,12 +12,12 @@ style.
   fallbacks for every animation
 - **Typed** — written in TypeScript, declarations included
 
-[Live showcase](https://stella-componente.github.io/pix/)
+[Live showcase](https://nicked-nicky.github.io/pix/)
 
 ## Install
 
 ```sh
-npm install @stella-componente/pix
+npm install @nicked-nicky/pix
 ```
 
 `react` and `react-dom` are peer dependencies (React 18 or newer).
@@ -27,7 +27,7 @@ npm install @stella-componente/pix
 Import the stylesheet **once**, where your app mounts:
 
 ```tsx
-import "@stella-componente/pix/styles.css";
+import "@nicked-nicky/pix/styles.css";
 ```
 
 The stylesheet is intentionally not imported from the JavaScript entry point.
@@ -38,7 +38,7 @@ the same theme.
 Then use the components:
 
 ```tsx
-import { Box, Button, Heading, Input, PlusIcon } from "@stella-componente/pix";
+import { Box, Button, Heading, Input, PlusIcon } from "@nicked-nicky/pix";
 
 export function App() {
   return (
@@ -146,7 +146,7 @@ library entry is `src/index.ts`; the stylesheet source is
 
 ## License
 
-MIT © Stella-Componente.
+MIT © nicked-nicky.
 
 Tiny5 is licensed under the SIL Open Font License 1.1. The license text ships
 in [`LICENSES/Tiny5-OFL.txt`](./LICENSES/Tiny5-OFL.txt).

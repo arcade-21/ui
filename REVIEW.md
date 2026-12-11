@@ -81,14 +81,14 @@ git switch pre                 # untouched snapshot, at any time
 - [ ] Initial version: `0.1.0` (recommended for first publish) or `1.0.0`.
 - [ ] Package format: ESM-only (recommended) or ESM + CJS.
 - [ ] CSS usage: auto-imported by the package, or explicit
-      `import "@stella-componente/pix/styles.css"` (recommended).
+      `import "@nicked-nicky/pix/styles.css"` (recommended).
 - [ ] Tiny5 font: vendor the woff2 in the package (OFL), keep it optional,
       or demo-only with a monospace fallback. **Current risk:** the demo loads it
       from Google Fonts.
 - [ ] Source layout: keep the single `src/ui.tsx` module, or split per component
       (`Button.tsx`, `Box.tsx`, …).
-- [ ] GitHub owner/repo: `stella-componente/pix`? This fixes the Pages URL
-      (`https://stella-componente.github.io/pix/`).
+- [ ] GitHub owner/repo: `nicked-nicky/pix`? This fixes the Pages URL
+      (`https://nicked-nicky.github.io/pix/`).
 - [ ] React peer range: `>=18` (recommended; `useId` needs 18+) or `^19`.
 - [ ] Keep or drop the three `@vitejs/devtools*` dev dependencies.
 
