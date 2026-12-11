@@ -1,18 +1,32 @@
-# Pix
+<div align="center">
 
-A springy, colorful pixel UI kit for React with a Balatro-inspired palette.
-Small, accessible, and designed to be re-skinned — every surface is built from
-CSS custom properties, so you can compose your own components in the same
-style.
+<img src="https://raw.githubusercontent.com/nicked-nicky/pix/main/public/favicon.svg" width="72" height="72" alt="Pix logo" />
 
-- **Tiny bundle** — ~7 kB of JavaScript and ~15 kB of CSS (before gzip)
-- **Tiny5 bundled** — the pixel font ships with the package, no network call
-- **Accessible** — real `<button>`, `<input>` and `<label>` elements, visible
-  focus rings, full keyboard support in the custom select, and reduced-motion
-  fallbacks for every animation
-- **Typed** — written in TypeScript, declarations included
+<h1>Pix</h1>
 
-[Live showcase](https://nicked-nicky.github.io/pix/)
+<p><strong>A springy, pixel UI kit for React.</strong><br />
+Balatro-inspired palette, stepped borders, hard shadows, and components you can
+re-skin with CSS variables.</p>
+
+<p>
+  <a href="https://www.npmjs.com/package/@nicked-nicky/pix"><img src="https://img.shields.io/npm/v/@nicked-nicky/pix?style=flat-square&labelColor=0b1415&color=f3b958" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@nicked-nicky/pix"><img src="https://img.shields.io/npm/dm/@nicked-nicky/pix?style=flat-square&labelColor=0b1415&color=4bc292" alt="npm downloads" /></a>
+  <a href="https://github.com/nicked-nicky/pix/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nicked-nicky/pix/ci.yml?style=flat-square&labelColor=0b1415&color=009dff" alt="CI status" /></a>
+  <a href="https://github.com/nicked-nicky/pix/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@nicked-nicky/pix?style=flat-square&labelColor=0b1415&color=8867a5" alt="MIT license" /></a>
+</p>
+
+<p>
+  <a href="https://nicked-nicky.github.io/pix/"><img src="https://img.shields.io/badge/OPEN_THE_SHOWCASE-f3b958?style=for-the-badge&labelColor=0b1415" alt="Open the showcase" /></a>
+</p>
+
+</div>
+
+## Features
+
+- **Small** — ~7 kB JavaScript and ~15 kB CSS before gzip. Tiny5 ships with the package, so there is no font request at runtime.
+- **Accessible** — real `<button>`, `<input>` and `<label>` elements, visible focus rings, keyboard support in the custom select, and reduced-motion fallbacks.
+- **Typed** — written in TypeScript; declarations are included.
+- **Themeable** — every surface is driven by `--pix-*` custom properties, so you can restyle the kit or build your own components on the same theme.
 
 ## Install
 
@@ -20,24 +34,14 @@ style.
 npm install @nicked-nicky/pix
 ```
 
-`react` and `react-dom` are peer dependencies (React 18 or newer).
+React 18 or newer is required as a peer dependency.
 
-## Setup
+## Usage
 
-Import the stylesheet **once**, where your app mounts:
+Import the stylesheet once where your app mounts, then use the components:
 
 ```tsx
 import "@nicked-nicky/pix/styles.css";
-```
-
-The stylesheet is intentionally not imported from the JavaScript entry point.
-Importing it explicitly lets you decide where it lands, and — more importantly —
-gives you the tokens and base classes needed to build your own components on
-the same theme.
-
-Then use the components:
-
-```tsx
 import { Box, Button, Heading, Input, PlusIcon } from "@nicked-nicky/pix";
 
 export function App() {
@@ -53,19 +57,23 @@ export function App() {
 }
 ```
 
-## Components
+The stylesheet is intentionally not imported by the JavaScript entry point. That
+keeps the import site explicit and gives you access to the tokens and base
+classes for your own components.
 
-| Component      | Props                                                                 |
-| -------------- | --------------------------------------------------------------------- |
-| `Box`          | `tone?: "default" \| "inverted"`, `accent?: "blue" \| "red" \| "gold" \| "green" \| "purple"` plus all `<div>` props |
-| `Heading`      | `level?: 1 \| 2 \| 3 \| 4`, `variant?: "display" \| "eyebrow"`        |
-| `Button`       | `variant?: "default" \| "primary" \| "gold"`, `icon?`, `iconRight?`    |
-| `IconButton`   | `label: string` (required), `icon: ReactNode`, all `Button` props      |
-| `Input`        | `label?`, `hint?`, `error?`, `icon?` plus all `<input>` props          |
-| `Select`       | `label?`, `options: Option[]` plus all `<select>` props                |
-| `CustomSelect` | `label?`, `options: Option[]`, `value`, `onChange`, `placeholder?`     |
-| `Checkbox`     | `label: ReactNode` plus all `<input type="checkbox">` props            |
-| `Radio`        | `label: ReactNode` plus all `<input type="radio">` props               |
+### Components
+
+| Component      | Props                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `Box`          | `tone?: "default" \| "inverted"`, `accent?: "blue" \| "red" \| "gold" \| "green" \| "purple"`, plus all `<div>` props           |
+| `Heading`      | `level?: 1 \| 2 \| 3 \| 4`, `variant?: "display" \| "eyebrow"`                                                                  |
+| `Button`       | `variant?: "default" \| "primary" \| "gold"`, `icon?`, `iconRight?`                                                              |
+| `IconButton`   | `label: string` (required), `icon: ReactNode`, plus all `Button` props                                                          |
+| `Input`        | `label?`, `hint?`, `error?`, `icon?`, plus all `<input>` props                                                                  |
+| `Select`       | `label?`, `options: Option[]`, plus all `<select>` props                                                                        |
+| `CustomSelect` | `label?`, `options: Option[]`, `value`, `onChange`, `placeholder?`                                                              |
+| `Checkbox`     | `label: ReactNode`, plus all `<input type="checkbox">` props                                                                    |
+| `Radio`        | `label: ReactNode`, plus all `<input type="radio">` props                                                                       |
 
 `Option` is `{ value: string; label: string }`.
 
@@ -76,16 +84,16 @@ standard SVG props.
 `Button` without children renders as a square icon button; `IconButton` is a
 labelled convenience wrapper around that.
 
-## Building your own components
+## Theming
 
 Everything visual is driven by `--pix-*` custom properties defined on `:root`,
-plus the `.pixel` class that draws the stepped Balatro border and hard shadow.
+plus the `.pixel` class that draws the stepped border and hard shadow.
 
 ```css
 .my-card {
   --pix-bg: var(--pix-surface);
   --pix-line: var(--pix-outline);
-  --pix-hard: rgba(5, 8, 10, 0.85);
+  --pix-hard: rgb(5 8 10 / 85%);
   --pix-drop: 8px;
 
   padding: 20px;
@@ -103,31 +111,34 @@ export function Card(props: HTMLAttributes<HTMLDivElement>) {
 
 The per-element variables `.pixel` reads are:
 
-| Variable     | Purpose                                   | Default           |
-| ------------ | ----------------------------------------- | ----------------- |
-| `--pix-px`   | Pixel unit used for the border steps      | `2px`             |
-| `--pix-bg`   | Fill colour                               | `--pix-surface`   |
-| `--pix-line` | Border colour                             | `--pix-outline`   |
-| `--pix-hard` | Hard offset shadow colour                 | `transparent`     |
-| `--pix-drop` | Hard shadow vertical offset               | `0px`             |
+| Variable     | Purpose                              | Default         |
+| ------------ | ------------------------------------ | --------------- |
+| `--pix-px`   | Pixel unit used for the border steps | `2px`           |
+| `--pix-bg`   | Fill colour                          | `--pix-surface` |
+| `--pix-line` | Border colour                        | `--pix-outline` |
+| `--pix-hard` | Hard offset shadow colour            | `transparent`   |
+| `--pix-drop` | Hard shadow vertical offset          | `0px`           |
 
-### Theme tokens
+<details>
+<summary><strong>Theme tokens</strong></summary>
 
-Override these on `:root` (or any subtree) to re-theme the kit.
+Override these on `:root` or any subtree to re-theme the kit.
 
-| Token                | Value     | Token                  | Value     |
-| -------------------- | --------- | ---------------------- | --------- |
-| `--pix-outline`      | `#0b1415` | `--pix-red`            | `#fe5f55` |
-| `--pix-page`         | `#1b2629` | `--pix-red-deep`       | `#d63c33` |
-| `--pix-surface`      | `#374244` | `--pix-blue`           | `#009dff` |
-| `--pix-surface-2`    | `#4f6367` | `--pix-blue-deep`      | `#0b78d0` |
-| `--pix-well`         | `#263135` | `--pix-gold`           | `#f3b958` |
-| `--pix-text`         | `#f4f7f8` | `--pix-orange`         | `#fda200` |
-| `--pix-muted`        | `#a8b8ba` | `--pix-green`          | `#4bc292` |
-| `--pix-paper`        | `#f6f0d5` | `--pix-purple`         | `#8867a5` |
-| `--pix-paper-ink`    | `#1b2629` | `--pix-spring`         | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| Token             | Value     | Token             | Value                               |
+| ----------------- | --------- | ----------------- | ----------------------------------- |
+| `--pix-outline`   | `#0b1415` | `--pix-red`       | `#fe5f55`                           |
+| `--pix-page`      | `#1b2629` | `--pix-red-deep`  | `#d63c33`                           |
+| `--pix-surface`   | `#374244` | `--pix-blue`      | `#009dff`                           |
+| `--pix-surface-2` | `#4f6367` | `--pix-blue-deep` | `#0b78d0`                           |
+| `--pix-well`      | `#263135` | `--pix-gold`      | `#f3b958`                           |
+| `--pix-text`      | `#f4f7f8` | `--pix-orange`    | `#fda200`                           |
+| `--pix-muted`     | `#a8b8ba` | `--pix-green`     | `#4bc292`                           |
+| `--pix-paper`     | `#f6f0d5` | `--pix-purple`    | `#8867a5`                           |
+| `--pix-paper-ink` | `#1b2629` | `--pix-spring`    | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
 
 Typography is controlled by `--pix-font` and `--pix-font-settings`.
+
+</details>
 
 ## Development
 
@@ -141,12 +152,23 @@ npm run pack:check   # inspect the published tarball
 ```
 
 The demo lives in `src/demo/` and is never included in the npm package. The
-library entry is `src/index.ts`; the stylesheet source is
-`src/styles/pix.css`, copied to `dist/pix.css` by `scripts/copy-css.mjs`.
+library entry is `src/index.ts`; the stylesheet source is `src/styles/pix.css`,
+copied to `dist/pix.css` by `scripts/copy-css.mjs`.
 
-## License
+---
 
-MIT © nicked-nicky.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#components">Components</a> ·
+  <a href="#theming">Theming</a> ·
+  <a href="#development">Development</a> ·
+  <a href="https://nicked-nicky.github.io/pix/">Showcase</a> ·
+  <a href="https://www.npmjs.com/package/@nicked-nicky/pix">npm</a> ·
+  <a href="https://github.com/nicked-nicky/pix">GitHub</a> ·
+  <a href="https://github.com/nicked-nicky/pix/issues">Issues</a> ·
+  <a href="https://github.com/nicked-nicky/pix/releases">Releases</a>
+</p>
 
-Tiny5 is licensed under the SIL Open Font License 1.1. The license text ships
-in [`LICENSES/Tiny5-OFL.txt`](./LICENSES/Tiny5-OFL.txt).
+## Acknowledgements
+
+- **Tiny5** by [Stefan Schmidt](https://www.stefanschmidtart.com/) — [Google Fonts](https://fonts.google.com/specimen/Tiny5) · [source](https://github.com/Gissio/font_Tiny5) · [OFL](https://github.com/nicked-nicky/pix/blob/main/LICENSES/Tiny5-OFL.txt)

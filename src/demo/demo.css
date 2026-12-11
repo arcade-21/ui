@@ -75,52 +75,19 @@ textarea {
 
 .page-head {
 	display: grid;
-	gap: 18px;
-	max-width: 680px;
+	justify-items: center;
+	gap: 28px;
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 20px 0 12px;
+	text-align: center;
 	animation: rise-in 700ms var(--pix-spring) both;
 }
 
-.suits {
-	display: flex;
-	gap: 10px;
-	margin-bottom: 4px;
-	font-size: 1.2rem;
-	line-height: 1;
-	letter-spacing: normal;
-}
-
-.suits span {
-	display: inline-block;
-	filter: drop-shadow(0 2px 0 var(--pix-outline));
-	animation: suit-bob 3.4s ease-in-out infinite;
-}
-
-.suits span:nth-child(2) {
-	animation-delay: 0.25s;
-}
-
-.suits span:nth-child(3) {
-	animation-delay: 0.5s;
-}
-
-.suits span:nth-child(4) {
-	animation-delay: 0.75s;
-}
-
-.suit-hearts {
-	color: var(--pix-red);
-}
-
-.suit-diamonds {
-	color: var(--pix-orange);
-}
-
-.suit-spades {
-	color: var(--pix-purple);
-}
-
-.suit-clubs {
-	color: var(--pix-green);
+.logo {
+	display: block;
+	width: min(322px, 100%);
+	height: auto;
 }
 
 .eyebrow {
@@ -310,16 +277,6 @@ textarea {
 	}
 }
 
-@keyframes suit-bob {
-	0%,
-	100% {
-		transform: translateY(0) rotate(-2deg);
-	}
-	50% {
-		transform: translateY(-4px) rotate(2deg);
-	}
-}
-
 /* ------------------------------------------------------------------ */
 /* Small screens                                                       */
 /* ------------------------------------------------------------------ */
@@ -341,8 +298,7 @@ textarea {
 
 @media (prefers-reduced-motion: reduce) {
 	.page-head,
-	.section,
-	.suits span {
+	.section {
 		animation: none !important;
 	}
 

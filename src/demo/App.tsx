@@ -47,16 +47,12 @@ function App() {
 	return (
 		<main className="page">
 			<header className="page-head">
-				<div className="suits" aria-hidden="true">
-					<span className="suit-hearts">♥</span>
-					<span className="suit-diamonds">♦</span>
-					<span className="suit-spades">♠</span>
-					<span className="suit-clubs">♣</span>
-				</div>
-				<span className="eyebrow">React · TypeScript · Pixel UI</span>
-				<Heading level={1} variant="display">
-					Pixel kit
-				</Heading>
+				<span className="eyebrow">React UI Kit:</span>
+				<img
+					className="logo"
+					src={`${import.meta.env.BASE_URL}logo.svg`}
+					alt="Pixel kit"
+				/>
 				<p className="lead">
 					A springy, candy-colored component set built on the stepped pixel
 					style — Balatro palette, hard shadows, and a little too much juice.
