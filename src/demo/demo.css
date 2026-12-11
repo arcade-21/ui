@@ -17,42 +17,17 @@ body {
 	min-height: 100vh;
 	margin: 0;
 	overflow-x: hidden;
-	background: var(--pix-page);
-	color: var(--pix-text);
-	font-size: 18px;
-}
-
-/* Slow red/blue/purple vortex behind everything */
-body::before {
-	position: fixed;
-	z-index: 0;
-	inset: -30%;
-	background:
-		radial-gradient(36% 42% at 26% 32%, rgba(254, 95, 85, 0.62), transparent 68%),
-		radial-gradient(38% 44% at 74% 26%, rgba(0, 157, 255, 0.55), transparent 68%),
-		radial-gradient(46% 48% at 58% 78%, rgba(136, 103, 165, 0.55), transparent 72%),
-		radial-gradient(28% 30% at 16% 82%, rgba(243, 185, 88, 0.32), transparent 70%);
-	filter: blur(55px) saturate(1.3);
-	animation: swirl 22s ease-in-out infinite alternate;
-	pointer-events: none;
-	content: "";
-}
-
-/* Barely-there CRT scanlines and vignette */
-body::after {
-	position: fixed;
-	z-index: 3;
-	inset: 0;
-	background:
+	background-color: #121b1d;
+	background-image:
 		repeating-linear-gradient(
 			0deg,
-			rgba(0, 0, 0, 0.22) 0 1px,
+			rgba(255, 255, 255, 0.015) 0 1px,
 			transparent 1px 4px
 		),
-		radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(3, 7, 9, 0.62));
-	opacity: 0.32;
-	pointer-events: none;
-	content: "";
+		linear-gradient(180deg, #2a373a 0%, #1b2629 45%, #121b1d 100%);
+	background-attachment: fixed;
+	color: var(--pix-text);
+	font-size: 18px;
 }
 
 #root {
@@ -167,39 +142,24 @@ textarea {
 }
 
 .section {
-	--accent: var(--pix-blue);
-	--accent-text: #66c6ff;
-
 	display: grid;
 	gap: 24px;
 	animation: rise-in 700ms var(--pix-spring) both;
 }
 
 .section:nth-of-type(1) {
-	--accent: var(--pix-blue);
-	--accent-text: #66c6ff;
-
 	animation-delay: 80ms;
 }
 
 .section:nth-of-type(2) {
-	--accent: var(--pix-gold);
-	--accent-text: #ffd27a;
-
 	animation-delay: 160ms;
 }
 
 .section:nth-of-type(3) {
-	--accent: var(--pix-purple);
-	--accent-text: #c9aeea;
-
 	animation-delay: 240ms;
 }
 
 .section:nth-of-type(4) {
-	--accent: var(--pix-green);
-	--accent-text: #82e3c1;
-
 	animation-delay: 320ms;
 }
 
@@ -216,24 +176,11 @@ textarea {
 	margin-right: 12px;
 	padding: 0 7px;
 	background: var(--pix-outline);
-	color: var(--accent-text);
+	color: var(--pix-gold);
 	font-size: 0.75em;
-	font-weight: 700;
 	letter-spacing: 0.1em;
-	text-shadow: 0 0 16px currentColor;
-	vertical-align: 2px;
-}
-
-.section-note {
-	padding: 4px 9px;
-	border: 1px solid var(--accent);
-	background: rgba(3, 7, 9, 0.72);
-	color: var(--accent-text);
-	font-size: 0.8rem;
 	font-weight: 700;
-	letter-spacing: 0.06em;
-	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
-	text-transform: uppercase;
+	vertical-align: 2px;
 }
 
 /* ------------------------------------------------------------------ */
@@ -267,17 +214,90 @@ textarea {
 }
 
 /* ------------------------------------------------------------------ */
-/* Motion                                                              */
+/* Copyable examples                                                   */
 /* ------------------------------------------------------------------ */
 
-@keyframes swirl {
-	from {
-		transform: rotate(-6deg) scale(1);
-	}
-	to {
-		transform: rotate(10deg) scale(1.18);
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.demo-item {
+	position: relative;
+	min-width: 0;
+}
+
+.demo-item--row {
+	padding-right: 46px;
+}
+
+.demo-copy {
+	position: absolute;
+	z-index: 5;
+	top: -9px;
+	right: 6px;
+	min-width: 48px;
+	padding: 2px 6px;
+	border: 1px solid var(--pix-outline);
+	background: var(--pix-well);
+	color: var(--pix-muted);
+	font-family: var(--pix-font);
+	font-size: 0.62rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	line-height: 1.4;
+	text-transform: uppercase;
+	cursor: pointer;
+	opacity: 0.55;
+	transition:
+		opacity 120ms ease,
+		color 120ms ease,
+		border-color 120ms ease;
+}
+
+.demo-item:hover .demo-copy,
+.demo-copy:focus-visible,
+.demo-copy[data-state="copied"],
+.demo-copy[data-state="error"] {
+	opacity: 1;
+}
+
+.demo-copy:hover {
+	border-color: var(--pix-gold);
+	color: var(--pix-text);
+}
+
+.demo-copy[data-state="copied"] {
+	border-color: var(--pix-green);
+	color: var(--pix-green);
+}
+
+.demo-copy[data-state="error"] {
+	border-color: var(--pix-red);
+	color: var(--pix-red);
+}
+
+.demo-copy:focus-visible {
+	outline: 2px solid #fff4b4;
+	outline-offset: 2px;
+}
+
+@media (hover: none) {
+	.demo-copy {
+		opacity: 1;
 	}
 }
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
 
 @keyframes rise-in {
 	from {
@@ -317,20 +337,16 @@ textarea {
 	.box {
 		padding: 20px;
 	}
-
-	.section-note {
-		font-size: 0.72rem;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	body::before {
-		animation-duration: 90s;
-	}
-
 	.page-head,
 	.section,
 	.suits span {
 		animation: none !important;
+	}
+
+	.demo-copy {
+		transition-duration: 0.01ms !important;
 	}
 }

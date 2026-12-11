@@ -1,6 +1,8 @@
 /** @format */
 
 import { useState } from "react";
+import { Demo } from "./Demo";
+import { snippets } from "./snippets";
 import {
 	ArrowRightIcon,
 	Box,
@@ -66,34 +68,41 @@ function App() {
 					<Heading level={2}>
 						<span className="section-index">01</span>Buttons
 					</Heading>
-					<span className="section-note">
-						default · primary · gold · with icon · icon-only · disabled
-					</span>
 				</div>
-				<div className="row">
-					<Button>Default</Button>
-					<Button variant="primary">Primary</Button>
-					<Button variant="gold" iconRight={<ArrowRightIcon />}>
-						Cash out
-					</Button>
-					<Button icon={<PlusIcon />}>New item</Button>
-					<Button iconRight={<ArrowRightIcon />}>Continue</Button>
-					<IconButton label="Delete item" icon={<TrashIcon />} />
-					<IconButton
-						label="Add item"
-						icon={<PlusIcon />}
-						variant="primary"
-					/>
-					<IconButton
-						label="Confirm"
-						icon={<CheckIcon />}
-						variant="gold"
-					/>
-					<Button disabled>Disabled</Button>
-					<Button variant="primary" disabled>
-						Disabled
-					</Button>
-				</div>
+				<Demo code={snippets.buttonVariants} label="button variants" row>
+					<div className="row">
+						<Button>Default</Button>
+						<Button variant="primary">Primary</Button>
+						<Button variant="gold" iconRight={<ArrowRightIcon />}>
+							Cash out
+						</Button>
+					</div>
+				</Demo>
+				<Demo code={snippets.buttonIcons} label="icon buttons" row>
+					<div className="row">
+						<Button icon={<PlusIcon />}>New item</Button>
+						<Button iconRight={<ArrowRightIcon />}>Continue</Button>
+						<IconButton label="Delete item" icon={<TrashIcon />} />
+						<IconButton
+							label="Add item"
+							icon={<PlusIcon />}
+							variant="primary"
+						/>
+						<IconButton
+							label="Confirm"
+							icon={<CheckIcon />}
+							variant="gold"
+						/>
+					</div>
+				</Demo>
+				<Demo code={snippets.buttonDisabled} label="disabled buttons" row>
+					<div className="row">
+						<Button disabled>Disabled</Button>
+						<Button variant="primary" disabled>
+							Disabled
+						</Button>
+					</div>
+				</Demo>
 			</section>
 
 			<section className="section">
@@ -101,23 +110,24 @@ function App() {
 					<Heading level={2}>
 						<span className="section-index">02</span>Headers
 					</Heading>
-					<span className="section-note">display · h1–h4 · eyebrow</span>
 				</div>
-				<Box className="stack" accent="gold">
-					<Heading level={1} variant="display">
-						Display
-					</Heading>
-					<Heading level={1}>Heading one</Heading>
-					<Heading level={2}>Heading two</Heading>
-					<Heading level={3}>Heading three</Heading>
-					<Heading level={4}>Heading four</Heading>
-					<Heading level={4} variant="eyebrow">
-						Eyebrow / overline
-					</Heading>
-					<p className="copy">
-						Body copy sits on the same two-pixel rhythm.
-					</p>
-				</Box>
+				<Demo code={snippets.headings} label="heading examples">
+					<Box className="stack" accent="gold">
+						<Heading level={1} variant="display">
+							Display
+						</Heading>
+						<Heading level={1}>Heading one</Heading>
+						<Heading level={2}>Heading two</Heading>
+						<Heading level={3}>Heading three</Heading>
+						<Heading level={4}>Heading four</Heading>
+						<Heading level={4} variant="eyebrow">
+							Eyebrow / overline
+						</Heading>
+						<p className="copy">
+							Body copy sits on the same two-pixel rhythm.
+						</p>
+					</Box>
+				</Demo>
 			</section>
 
 			<section className="section">
@@ -125,40 +135,46 @@ function App() {
 					<Heading level={2}>
 						<span className="section-index">03</span>Boxes
 					</Heading>
-					<span className="section-note">tones · accents · hard shadows</span>
 				</div>
 				<div className="grid">
-					<Box className="stack" accent="blue">
-						<Heading level={3}>Base box</Heading>
-						<p className="copy">
-							Dark slate, a colored top rim, and a hard offset shadow.
-						</p>
-						<div className="row">
-							<Button variant="primary">Action</Button>
-							<Button variant="gold" iconRight={<ArrowRightIcon />}>
-								Continue
-							</Button>
-						</div>
-					</Box>
-					<Box className="stack" accent="purple">
-						<Heading level={3}>Accent box</Heading>
-						<p className="copy">
-							Swap the rim color per panel: blue, red, gold, green, or purple.
-						</p>
-						<div className="row">
-							<IconButton label="Add item" icon={<PlusIcon />} />
-							<Button variant="gold">Open pack</Button>
-						</div>
-					</Box>
-					<Box tone="inverted" accent="red" className="stack">
-						<Heading level={3}>Paper card</Heading>
-						<p className="copy">
-							Flip to a cream card face for jokers, vouchers, and bright content.
-						</p>
-						<div className="row">
-							<Button icon={<PlusIcon />}>Add item</Button>
-						</div>
-					</Box>
+					<Demo code={snippets.boxBase} label="base box">
+						<Box className="stack" accent="blue">
+							<Heading level={3}>Base box</Heading>
+							<p className="copy">
+								Dark slate, a colored top rim, and a hard offset shadow.
+							</p>
+							<div className="row">
+								<Button variant="primary">Action</Button>
+								<Button variant="gold" iconRight={<ArrowRightIcon />}>
+									Continue
+								</Button>
+							</div>
+						</Box>
+					</Demo>
+					<Demo code={snippets.boxAccent} label="accent box">
+						<Box className="stack" accent="purple">
+							<Heading level={3}>Accent box</Heading>
+							<p className="copy">
+								Swap the rim color per panel: blue, red, gold, green, or purple.
+							</p>
+							<div className="row">
+								<IconButton label="Add item" icon={<PlusIcon />} />
+								<Button variant="gold">Open pack</Button>
+							</div>
+						</Box>
+					</Demo>
+					<Demo code={snippets.boxPaper} label="paper card">
+						<Box tone="inverted" accent="red" className="stack">
+							<Heading level={3}>Paper card</Heading>
+							<p className="copy">
+								Flip to a cream card face for jokers, vouchers, and bright
+								content.
+							</p>
+							<div className="row">
+								<Button icon={<PlusIcon />}>Add item</Button>
+							</div>
+						</Box>
+					</Demo>
 				</div>
 			</section>
 
@@ -167,61 +183,76 @@ function App() {
 					<Heading level={2}>
 						<span className="section-index">04</span>Inputs &amp; choices
 					</Heading>
-					<span className="section-note">
-						text · search · error · select · custom select · checkbox · radio
-					</span>
 				</div>
 				<div className="grid">
 					<Box className="stack" accent="green">
-						<Input
-							label="Name"
-							placeholder="Ada Lovelace"
-							hint="First and last name."
-						/>
-						<Input
-							label="Search"
-							placeholder="Search components"
-							icon={<SearchIcon />}
-						/>
-						<Input
-							label="Email"
-							defaultValue="ada@example"
-							error="Enter a valid email address."
-						/>
-						<Select label="Framework" options={frameworks} defaultValue="react" />
-						<CustomSelect
-							label="Fruit"
-							options={fruits}
-							value={fruit}
-							onChange={setFruit}
-						/>
+						<Demo code={snippets.inputName} label="name field">
+							<Input
+								label="Name"
+								placeholder="Ada Lovelace"
+								hint="First and last name."
+							/>
+						</Demo>
+						<Demo code={snippets.inputSearch} label="search field">
+							<Input
+								label="Search"
+								placeholder="Search components"
+								icon={<SearchIcon />}
+							/>
+						</Demo>
+						<Demo code={snippets.inputEmail} label="email field">
+							<Input
+								label="Email"
+								defaultValue="ada@example"
+								error="Enter a valid email address."
+							/>
+						</Demo>
+						<Demo code={snippets.select} label="framework select">
+							<Select
+								label="Framework"
+								options={frameworks}
+								defaultValue="react"
+							/>
+						</Demo>
+						<Demo code={snippets.customSelect} label="fruit select">
+							<CustomSelect
+								label="Fruit"
+								options={fruits}
+								value={fruit}
+								onChange={setFruit}
+							/>
+						</Demo>
 					</Box>
 
 					<Box className="stack" accent="purple">
-						<fieldset className="group">
-							<legend className="field-label">Notifications</legend>
-							<Checkbox
-								label="Email updates"
-								checked={updates}
-								onChange={(event) => setUpdates(event.target.checked)}
-							/>
-							<Checkbox label="Product news" />
-							<Checkbox label="Disabled option" disabled />
-						</fieldset>
-
-						<fieldset className="group">
-							<legend className="field-label">Size</legend>
-							{sizes.map((option) => (
-								<Radio
-									key={option.value}
-									name="size"
-									value={option.value}
-									label={option.label}
-									checked={size === option.value}
-									onChange={() => setSize(option.value)}
+						<Demo code={snippets.checkboxes} label="checkboxes">
+							<fieldset className="group">
+								<legend className="field-label">Notifications</legend>
+								<Checkbox
+									label="Email updates"
+									checked={updates}
+									onChange={(event) => setUpdates(event.target.checked)}
 								/>
-							))}
-						</fieldset>
+								<Checkbox label="Product news" />
+								<Checkbox label="Disabled option" disabled />
+							</fieldset>
+						</Demo>
+
+						<Demo code={snippets.radios} label="radios">
+							<fieldset className="group">
+								<legend className="field-label">Size</legend>
+								{sizes.map((option) => (
+									<Radio
+										key={option.value}
+										name="size"
+										value={option.value}
+										label={option.label}
+										checked={size === option.value}
+										onChange={() => setSize(option.value)}
+									/>
+								))}
+							</fieldset>
+						</Demo>
 					</Box>
 				</div>
 			</section>
