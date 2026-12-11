@@ -1,31 +1,84 @@
 {
-  "name": "react-boilerplate",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@stella-componente/pix",
+  "version": "1.0.0",
+  "description": "Stella-Componente — Pix. A springy, colorful pixel UI kit for React with a Balatro-inspired palette.",
+  "license": "MIT",
   "type": "module",
+  "keywords": [
+    "react",
+    "ui-kit",
+    "component-library",
+    "design-system",
+    "pixel",
+    "retro",
+    "arcade",
+    "balatro",
+    "typescript",
+    "accessible"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stella-componente/pix.git"
+  },
+  "homepage": "https://stella-componente.github.io/pix/",
+  "bugs": {
+    "url": "https://github.com/stella-componente/pix/issues"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/pix.css",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/pix.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "LICENSES",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "npm run build:demo",
+    "build:lib": "vite build --config vite.lib.config.ts && node scripts/copy-css.mjs && tsc -p tsconfig.lib.json",
+    "build:demo": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --base=/pix/",
     "lint": "eslint .",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "typecheck": "tsc -b",
+    "preview": "vite preview",
+    "pack:check": "npm pack --dry-run",
+    "prepublishOnly": "npm run lint && npm run build:lib"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/devtools": "^0.8.3",
-    "@vitejs/devtools-rolldown": "^0.8.3",
-    "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.73.0",
     "vite": "^8.4.0"

@@ -1,8 +1,6 @@
 /** @format */
 
 import { useState } from "react";
-import "./App.css";
-import "./ui.css";
 import {
 	ArrowRightIcon,
 	Box,
@@ -18,7 +16,7 @@ import {
 	SearchIcon,
 	Select,
 	TrashIcon,
-} from "./ui";
+} from "../index";
 
 const frameworks = [
 	{ value: "react", label: "React" },

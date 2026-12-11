@@ -1,35 +1,135 @@
 /** @format */
 
 /* ------------------------------------------------------------------ */
+/* Tiny5 (SIL Open Font License 1.1 — see LICENSES/Tiny5-OFL.txt)      */
+/* ------------------------------------------------------------------ */
+
+@font-face {
+	font-family: "Tiny5";
+	font-style: normal;
+	font-weight: 100 900;
+	font-stretch: 100%;
+	font-display: swap;
+	src: url("./fonts/Tiny5-normal-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+		U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Tiny5";
+	font-style: normal;
+	font-weight: 100 900;
+	font-stretch: 100%;
+	font-display: swap;
+	src: url("./fonts/Tiny5-normal-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+		U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+		U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Tiny5";
+	font-style: italic;
+	font-weight: 100 900;
+	font-stretch: 100%;
+	font-display: swap;
+	src: url("./fonts/Tiny5-italic-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+		U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Tiny5";
+	font-style: italic;
+	font-weight: 100 900;
+	font-stretch: 100%;
+	font-display: swap;
+	src: url("./fonts/Tiny5-italic-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+		U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+		U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ */
+/* Theme tokens                                                        */
+/* ------------------------------------------------------------------ */
+
+:root {
+	--pix-font: "Tiny5", monospace;
+	--pix-font-settings: "wdth" 85.3, "BLED" 0, "JITT" 0, "ROND" 0;
+
+	/* Balatro palette */
+	--pix-outline: #0b1415;
+	--pix-page: #1b2629;
+	--pix-surface: #374244;
+	--pix-surface-2: #4f6367;
+	--pix-well: #263135;
+	--pix-text: #f4f7f8;
+	--pix-muted: #a8b8ba;
+	--pix-paper: #f6f0d5;
+	--pix-paper-ink: #1b2629;
+	--pix-red: #fe5f55;
+	--pix-red-deep: #d63c33;
+	--pix-blue: #009dff;
+	--pix-blue-deep: #0b78d0;
+	--pix-gold: #f3b958;
+	--pix-orange: #fda200;
+	--pix-green: #4bc292;
+	--pix-purple: #8867a5;
+
+	--pix-px: 2px;
+	--pix-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	color-scheme: dark;
+}
+
+/* Shared typography for every component surface. */
+.pixel,
+.heading,
+.field,
+.choice,
+.group {
+	box-sizing: border-box;
+	font-family: var(--pix-font);
+	font-optical-sizing: auto;
+	font-variation-settings: var(--pix-font-settings);
+}
+
+/* ------------------------------------------------------------------ */
 /* Stepped pixel border + hard Balatro shadow                          */
 /* ------------------------------------------------------------------ */
 
 .pixel {
-	--px: 2px;
-	--bg: var(--surface);
-	--line: var(--outline);
-	--hard: transparent;
-	--drop: 0px;
+	--pix-bg: var(--pix-surface);
+	--pix-line: var(--pix-outline);
+	--pix-hard: transparent;
+	--pix-drop: 0px;
 
-	background: var(--bg);
+	background: var(--pix-bg);
 	box-shadow:
 		/* straight edges */
-		0 calc(var(--px) * -2) 0 0 var(--line),
-		0 calc(var(--px) * 2) 0 0 var(--line),
-		calc(var(--px) * -2) 0 0 0 var(--line),
-		calc(var(--px) * 2) 0 0 0 var(--line),
+		0 calc(var(--pix-px) * -2) 0 0 var(--pix-line),
+		0 calc(var(--pix-px) * 2) 0 0 var(--pix-line),
+		calc(var(--pix-px) * -2) 0 0 0 var(--pix-line),
+		calc(var(--pix-px) * 2) 0 0 0 var(--pix-line),
 		/* corner pixels */
-		calc(var(--px) * -1) calc(var(--px) * -1) 0 0 var(--line),
-		var(--px) calc(var(--px) * -1) 0 0 var(--line),
-		calc(var(--px) * -1) var(--px) 0 0 var(--line),
-		var(--px) var(--px) 0 0 var(--line),
+		calc(var(--pix-px) * -1) calc(var(--pix-px) * -1) 0 0 var(--pix-line),
+		var(--pix-px) calc(var(--pix-px) * -1) 0 0 var(--pix-line),
+		calc(var(--pix-px) * -1) var(--pix-px) 0 0 var(--pix-line),
+		var(--pix-px) var(--pix-px) 0 0 var(--pix-line),
 		/* inner fill to carve the corners */
-		0 calc(var(--px) * -1) 0 0 var(--bg),
-		0 var(--px) 0 0 var(--bg),
-		calc(var(--px) * -1) 0 0 0 var(--bg),
-		var(--px) 0 0 0 var(--bg),
+		0 calc(var(--pix-px) * -1) 0 0 var(--pix-bg),
+		0 var(--pix-px) 0 0 var(--pix-bg),
+		calc(var(--pix-px) * -1) 0 0 0 var(--pix-bg),
+		var(--pix-px) 0 0 0 var(--pix-bg),
 		/* hard offset shadow */
-		calc(var(--px) * 2) var(--drop) 0 0 var(--hard);
+		calc(var(--pix-px) * 2) var(--pix-drop) 0 0 var(--pix-hard);
 }
 
 /* ------------------------------------------------------------------ */
@@ -37,14 +137,14 @@
 /* ------------------------------------------------------------------ */
 
 .box {
-	--accent: var(--blue);
-	--drop: 10px;
-	--hard: rgba(5, 8, 10, 0.85);
+	--pix-accent: var(--pix-blue);
+	--pix-drop: 10px;
+	--pix-hard: rgba(5, 8, 10, 0.85);
 
 	padding: 24px;
-	color: var(--text);
+	color: var(--pix-text);
 	background-image:
-		linear-gradient(var(--accent), var(--accent)),
+		linear-gradient(var(--pix-accent), var(--pix-accent)),
 		linear-gradient(
 			180deg,
 			rgba(255, 255, 255, 0.08),
@@ -58,30 +158,31 @@
 }
 
 .accent-blue {
-	--accent: var(--blue);
+	--pix-accent: var(--pix-blue);
 }
 
 .accent-red {
-	--accent: var(--red);
+	--pix-accent: var(--pix-red);
 }
 
 .accent-gold {
-	--accent: var(--gold);
+	--pix-accent: var(--pix-gold);
 }
 
 .accent-green {
-	--accent: var(--green);
+	--pix-accent: var(--pix-green);
 }
 
 .accent-purple {
-	--accent: var(--purple);
+	--pix-accent: var(--pix-purple);
 }
 
 .box-inverted {
-	--bg: var(--paper);
-	color: var(--paper-ink);
+	--pix-bg: var(--pix-paper);
+
+	color: var(--pix-paper-ink);
 	background-image:
-		linear-gradient(var(--accent), var(--accent)),
+		linear-gradient(var(--pix-accent), var(--pix-accent)),
 		linear-gradient(
 			180deg,
 			rgba(255, 255, 255, 0.35),
@@ -96,7 +197,7 @@
 
 .box-inverted .heading,
 .box-inverted .field-label {
-	color: var(--paper-ink);
+	color: var(--pix-paper-ink);
 	text-shadow: none;
 }
 
@@ -106,7 +207,7 @@
 
 .heading {
 	margin: 0;
-	color: var(--text);
+	color: var(--pix-text);
 	font-weight: 400;
 	line-height: 1;
 	text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
@@ -126,8 +227,8 @@
 
 .h4 {
 	font-size: 1rem;
-	text-transform: uppercase;
 	letter-spacing: 0.08em;
+	text-transform: uppercase;
 }
 
 .heading-display {
@@ -139,20 +240,20 @@
 	background: linear-gradient(
 		100deg,
 		#fff4b4 0%,
-		var(--gold) 18%,
-		var(--orange) 42%,
-		var(--red) 72%,
+		var(--pix-gold) 18%,
+		var(--pix-orange) 42%,
+		var(--pix-red) 72%,
 		#ff9dbb 100%
 	);
 	-webkit-background-clip: text;
 	background-clip: text;
-	filter: drop-shadow(0 4px 0 var(--outline))
+	filter: drop-shadow(0 4px 0 var(--pix-outline))
 		drop-shadow(0 0 26px rgba(254, 95, 85, 0.35));
 	text-shadow: none;
 }
 
 .heading-eyebrow {
-	color: var(--gold);
+	color: var(--pix-gold);
 	font-size: 0.8rem;
 	letter-spacing: 0.2em;
 	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
@@ -164,10 +265,10 @@
 /* ------------------------------------------------------------------ */
 
 .btn {
-	--bg: var(--blue-deep);
-	--line: var(--outline);
-	--hard: var(--outline);
-	--drop: 8px;
+	--pix-bg: var(--pix-blue-deep);
+	--pix-line: var(--pix-outline);
+	--pix-hard: var(--pix-outline);
+	--pix-drop: 8px;
 
 	position: relative;
 	display: inline-flex;
@@ -194,7 +295,7 @@
 	);
 	transform-origin: center bottom;
 	transition:
-		transform 400ms var(--spring),
+		transform 400ms var(--pix-spring),
 		box-shadow 180ms ease,
 		background-color 160ms ease,
 		filter 180ms ease;
@@ -212,7 +313,7 @@
 		transparent 58%
 	);
 	transform: translateX(-85%) rotate(8deg);
-	transition: transform 600ms var(--spring);
+	transition: transform 600ms var(--pix-spring);
 	pointer-events: none;
 	content: "";
 }
@@ -241,15 +342,15 @@
 }
 
 .btn:hover {
-	--drop: 10px;
+	--pix-drop: 10px;
 
 	transform: translateY(-2px) scale(1.03);
 	filter: brightness(1.08) saturate(1.08);
-	animation: button-wobble 400ms var(--spring);
+	animation: pix-button-wobble 400ms var(--pix-spring);
 }
 
 .btn:active {
-	--drop: 2px;
+	--pix-drop: 2px;
 
 	transform: translateY(6px) scale(0.995);
 	filter: brightness(0.98);
@@ -258,7 +359,7 @@
 }
 
 .btn:focus-visible {
-	--line: var(--gold);
+	--pix-line: var(--pix-gold);
 
 	outline: 2px solid #fff4b4;
 	outline-offset: 4px;
@@ -268,9 +369,9 @@
 .btn:disabled,
 .btn:disabled:hover,
 .btn:disabled:active {
-	--bg: var(--surface-2);
-	--line: var(--outline);
-	--drop: 4px;
+	--pix-bg: var(--pix-surface-2);
+	--pix-line: var(--pix-outline);
+	--pix-drop: 4px;
 
 	color: #93a2a4;
 	text-shadow: none;
@@ -291,11 +392,11 @@
 }
 
 .btn:hover svg {
-	animation: icon-wobble 450ms var(--spring);
+	animation: pix-icon-wobble 450ms var(--pix-spring);
 }
 
 .btn-primary {
-	--bg: var(--red-deep);
+	--pix-bg: var(--pix-red-deep);
 
 	background-image: linear-gradient(
 		180deg,
@@ -306,9 +407,9 @@
 }
 
 .btn-gold {
-	--bg: var(--gold);
+	--pix-bg: var(--pix-gold);
 
-	color: var(--paper-ink);
+	color: var(--pix-paper-ink);
 	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
 	background-image: linear-gradient(
 		180deg,
@@ -318,6 +419,10 @@
 	);
 }
 
+.btn-gold svg {
+	filter: none;
+}
+
 .btn-default {
 	background-image: linear-gradient(
 		180deg,
@@ -325,10 +430,6 @@
 		rgba(255, 255, 255, 0.04) 45%,
 		rgba(0, 20, 60, 0.25)
 	);
-}
-
-.btn-gold svg {
-	filter: none;
 }
 
 .btn-square {
@@ -348,7 +449,7 @@
 }
 
 .field-label {
-	color: var(--text);
+	color: var(--pix-text);
 	font-size: 0.8rem;
 	letter-spacing: 0.16em;
 	text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
@@ -362,11 +463,11 @@
 }
 
 .field-hint {
-	color: var(--muted);
+	color: var(--pix-muted);
 }
 
 .field-error {
-	color: var(--red);
+	color: var(--pix-red);
 }
 
 .field-control {
@@ -380,21 +481,21 @@
 	top: 50%;
 	left: 14px;
 	display: flex;
-	color: var(--gold);
+	color: var(--pix-gold);
 	transform: translateY(-50%);
 	pointer-events: none;
 }
 
 .input {
-	--bg: var(--well);
-	--line: var(--outline);
+	--pix-bg: var(--pix-well);
+	--pix-line: var(--pix-outline);
 
 	width: 100%;
 	min-height: 44px;
 	padding: 10px 12px;
 	border: 0;
 	border-radius: 0;
-	color: var(--text);
+	color: var(--pix-text);
 	font-size: 1.05rem;
 	line-height: 1;
 	outline: none;
@@ -413,18 +514,18 @@
 }
 
 .input:focus {
-	--bg: #2b3a3e;
-	--line: var(--gold);
+	--pix-bg: #2b3a3e;
+	--pix-line: var(--pix-gold);
 }
 
 .input[aria-invalid="true"] {
-	--bg: #3a2a2c;
-	--line: var(--red);
+	--pix-bg: #3a2a2c;
+	--pix-line: var(--pix-red);
 }
 
 .input:disabled {
-	--bg: #2a3336;
-	--line: var(--outline);
+	--pix-bg: #2a3336;
+	--pix-line: var(--pix-outline);
 
 	color: #7f8b8d;
 	cursor: not-allowed;
@@ -453,7 +554,7 @@
 	position: absolute;
 	top: 50%;
 	right: 14px;
-	color: var(--gold);
+	color: var(--pix-gold);
 	pointer-events: none;
 	transform: translateY(-50%);
 	filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5));
@@ -473,14 +574,14 @@
 }
 
 .cselect-button[aria-expanded="true"] {
-	--bg: #2b3a3e;
-	--line: var(--gold);
+	--pix-bg: #2b3a3e;
+	--pix-line: var(--pix-gold);
 }
 
 .cselect-button svg {
 	flex: none;
-	color: var(--gold);
-	transition: transform 280ms var(--spring);
+	color: var(--pix-gold);
+	transition: transform 280ms var(--pix-spring);
 }
 
 .cselect-button[aria-expanded="true"] svg {
@@ -498,10 +599,10 @@
 }
 
 .cselect-list {
-	--bg: #2c393d;
-	--line: var(--outline);
-	--hard: var(--outline);
-	--drop: 8px;
+	--pix-bg: #2c393d;
+	--pix-line: var(--pix-outline);
+	--pix-hard: var(--pix-outline);
+	--pix-drop: 8px;
 
 	position: absolute;
 	z-index: 20;
@@ -512,7 +613,7 @@
 	padding: 4px;
 	list-style: none;
 	transform-origin: top center;
-	animation: dropdown-in 240ms var(--spring) both;
+	animation: pix-dropdown-in 240ms var(--pix-spring) both;
 }
 
 .cselect-option {
@@ -522,11 +623,11 @@
 	gap: 12px;
 	padding: 9px 10px;
 	cursor: pointer;
-	animation: option-in 280ms var(--spring) both;
+	animation: pix-option-in 280ms var(--pix-spring) both;
 	transition:
 		background-color 120ms ease,
 		color 120ms ease,
-		transform 180ms var(--spring);
+		transform 180ms var(--pix-spring);
 }
 
 .cselect-option.is-active {
@@ -535,8 +636,8 @@
 }
 
 .cselect-option[aria-selected="true"] {
-	background: var(--gold);
-	color: var(--paper-ink);
+	background: var(--pix-gold);
+	color: var(--pix-paper-ink);
 	transform: none;
 }
 
@@ -546,10 +647,10 @@
 
 .pixel-check,
 .pixel-radio {
-	--bg: var(--well);
-	--line: var(--outline);
-	--hard: var(--outline);
-	--drop: 4px;
+	--pix-bg: var(--pix-well);
+	--pix-line: var(--pix-outline);
+	--pix-hard: var(--pix-outline);
+	--pix-drop: 4px;
 
 	appearance: none;
 	flex: none;
@@ -563,34 +664,34 @@
 	background-size: 13px 13px;
 	transform-origin: center;
 	transition:
-		transform 200ms var(--spring),
+		transform 200ms var(--pix-spring),
 		background-color 150ms ease,
 		filter 200ms ease;
 }
 
 .pixel-check:checked {
-	--bg: var(--blue);
+	--pix-bg: var(--pix-blue);
 
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' fill='none' stroke='%231b2629' stroke-width='2'/%3E%3C/svg%3E");
 	filter: drop-shadow(0 0 7px rgba(0, 157, 255, 0.55));
-	animation: check-pop 420ms var(--spring);
+	animation: pix-check-pop 420ms var(--pix-spring);
 }
 
 .pixel-radio:checked {
-	--bg: var(--red);
+	--pix-bg: var(--pix-red);
 
 	background-image: linear-gradient(
-		var(--paper-ink),
-		var(--paper-ink)
+		var(--pix-paper-ink),
+		var(--pix-paper-ink)
 	);
 	background-size: 8px 8px;
 	filter: drop-shadow(0 0 7px rgba(254, 95, 85, 0.55));
-	animation: check-pop 420ms var(--spring);
+	animation: pix-check-pop 420ms var(--pix-spring);
 }
 
 .pixel-check:hover:not(:checked),
 .pixel-radio:hover:not(:checked) {
-	--bg: var(--surface-2);
+	--pix-bg: var(--pix-surface-2);
 }
 
 .pixel-check:active,
@@ -600,7 +701,7 @@
 
 .pixel-check:focus-visible,
 .pixel-radio:focus-visible {
-	--line: var(--gold);
+	--pix-line: var(--pix-gold);
 
 	outline: none;
 }
@@ -617,14 +718,14 @@
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	color: var(--text);
+	color: var(--pix-text);
 	line-height: 1.2;
 	cursor: pointer;
 	user-select: none;
 }
 
 .choice:has(input:disabled) {
-	color: var(--muted);
+	color: var(--pix-muted);
 	cursor: not-allowed;
 }
 
@@ -649,7 +750,7 @@
 /* Motion keyframes                                                    */
 /* ------------------------------------------------------------------ */
 
-@keyframes button-wobble {
+@keyframes pix-button-wobble {
 	0% {
 		transform: translateY(0) scale(1) rotate(0);
 	}
@@ -667,7 +768,7 @@
 	}
 }
 
-@keyframes icon-wobble {
+@keyframes pix-icon-wobble {
 	0%,
 	100% {
 		transform: rotate(0) scale(1);
@@ -680,7 +781,7 @@
 	}
 }
 
-@keyframes check-pop {
+@keyframes pix-check-pop {
 	0% {
 		transform: scale(0.7);
 	}
@@ -695,7 +796,7 @@
 	}
 }
 
-@keyframes dropdown-in {
+@keyframes pix-dropdown-in {
 	from {
 		opacity: 0;
 		transform: translateY(-8px) scale(0.98);
@@ -706,7 +807,7 @@
 	}
 }
 
-@keyframes option-in {
+@keyframes pix-option-in {
 	from {
 		opacity: 0;
 		transform: translateY(-4px);
@@ -714,5 +815,41 @@
 	to {
 		opacity: 1;
 		transform: translateY(0);
+	}
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion                                                      */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+	.btn,
+	.btn::before,
+	.btn:hover svg,
+	.pixel-check,
+	.pixel-radio,
+	.cselect-list,
+	.cselect-option,
+	.cselect-button svg {
+		animation: none !important;
+	}
+
+	.btn,
+	.btn::before,
+	.input,
+	.pixel-check,
+	.pixel-radio,
+	.cselect-option,
+	.cselect-button svg {
+		transition-duration: 0.01ms !important;
+	}
+
+	.btn:hover {
+		transform: none;
+		filter: none;
+	}
+
+	.btn:active {
+		transform: none;
 	}
 }
