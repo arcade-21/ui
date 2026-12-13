@@ -2,21 +2,29 @@
 
 import { useState } from "react";
 import {
-	ArrowRightIcon,
+	ArrowRight,
+	Bell,
+	Check,
+	Download,
+	Heart,
+	Play,
+	Plus,
+	Search,
+	Settings,
+	Star,
+	Trash,
+} from "@nicked-nicky/pix-icons-react";
+import {
 	Box,
 	Button,
 	Checkbox,
-	CheckIcon,
 	CustomSelect,
 	Heading,
 	IconButton,
 	Input,
-	PlusIcon,
 	Radio,
-	SearchIcon,
 	SectionHeading,
 	Select,
-	TrashIcon,
 } from "../index";
 import { Demo } from "./Demo";
 import { snippets } from "./snippets";
@@ -82,7 +90,7 @@ function App() {
 						<Button variant="primary">Primary</Button>
 						<Button
 							variant="gold"
-							iconRight={<ArrowRightIcon />}>
+							iconRight={<ArrowRight />}>
 							Cash out
 						</Button>
 					</div>
@@ -92,20 +100,20 @@ function App() {
 					label="icon buttons"
 					row>
 					<div className="row">
-						<Button icon={<PlusIcon />}>New item</Button>
-						<Button iconRight={<ArrowRightIcon />}>Continue</Button>
+						<Button icon={<Plus />}>New item</Button>
+						<Button iconRight={<ArrowRight />}>Continue</Button>
 						<IconButton
 							label="Delete item"
-							icon={<TrashIcon />}
+							icon={<Trash />}
 						/>
 						<IconButton
 							label="Add item"
-							icon={<PlusIcon />}
+							icon={<Plus />}
 							variant="primary"
 						/>
 						<IconButton
 							label="Confirm"
-							icon={<CheckIcon />}
+							icon={<Check />}
 							variant="gold"
 						/>
 					</div>
@@ -176,7 +184,7 @@ function App() {
 								<Button variant="primary">Action</Button>
 								<Button
 									variant="gold"
-									iconRight={<ArrowRightIcon />}>
+									iconRight={<ArrowRight />}>
 									Continue
 								</Button>
 							</div>
@@ -196,7 +204,7 @@ function App() {
 							<div className="row">
 								<IconButton
 									label="Add item"
-									icon={<PlusIcon />}
+									icon={<Plus />}
 								/>
 								<Button variant="gold">Open pack</Button>
 							</div>
@@ -215,7 +223,7 @@ function App() {
 								and bright content.
 							</p>
 							<div className="row">
-								<Button icon={<PlusIcon />}>Add item</Button>
+								<Button icon={<Plus />}>Add item</Button>
 							</div>
 						</Box>
 					</Demo>
@@ -245,7 +253,7 @@ function App() {
 							<Input
 								label="Search"
 								placeholder="Search components"
-								icon={<SearchIcon />}
+								icon={<Search />}
 							/>
 						</Demo>
 						<Demo
@@ -326,7 +334,76 @@ function App() {
 
 			<section className="section">
 				<div className="section-head">
-					<SectionHeading index="05">Get started</SectionHeading>
+					<SectionHeading index="05">Icons</SectionHeading>
+				</div>
+				<div className="grid">
+					<Demo
+						code={snippets.iconSet}
+						label="external icon set">
+						<Box
+							className="stack"
+							accent="gold">
+							<Heading level={3}>Bring your own icons</Heading>
+							<p className="copy">
+								Icon slots accept any ReactNode. This showcase
+								uses @nicked-nicky/pix-icons-react for every
+								glyph.
+							</p>
+							<div className="row">
+								<IconButton
+									label="Play"
+									icon={<Play />}
+								/>
+								<IconButton
+									label="Favorite"
+									icon={<Heart />}
+									variant="gold"
+								/>
+								<IconButton
+									label="Star"
+									icon={<Star />}
+								/>
+								<IconButton
+									label="Settings"
+									icon={<Settings />}
+								/>
+								<IconButton
+									label="Download"
+									icon={<Download />}
+									variant="primary"
+								/>
+								<IconButton
+									label="Notifications"
+									icon={<Bell />}
+								/>
+							</div>
+						</Box>
+					</Demo>
+					<Demo
+						code={snippets.iconProvider}
+						label="icon provider">
+						<Box
+							className="stack"
+							accent="blue">
+							<Heading level={3}>Swap the built-in glyphs</Heading>
+							<p className="copy">
+								The select chevron and selected check come from
+								the icon provider.
+							</p>
+							<CustomSelect
+								label="Fruit"
+								options={fruits}
+								value={fruit}
+								onChange={setFruit}
+							/>
+						</Box>
+					</Demo>
+				</div>
+			</section>
+
+			<section className="section">
+				<div className="section-head">
+					<SectionHeading index="06">Get started</SectionHeading>
 				</div>
 				<div className="install-grid">
 					<Demo

@@ -1,8 +1,18 @@
 /** @format */
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import {
+	createContext,
+	useContext,
+	useEffect,
+	useId,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from "react";
 import type {
 	ButtonHTMLAttributes,
+	ComponentType,
 	HTMLAttributes,
 	InputHTMLAttributes,
 	KeyboardEvent,
@@ -27,8 +37,8 @@ export type Option = { value: string; label: string };
 function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
 	return (
 		<svg
-			width="16"
-			height="16"
+			width="20"
+			height="20"
 			viewBox="0 0 16 16"
 			fill="none"
 			stroke="currentColor"
@@ -78,6 +88,42 @@ export const TrashIcon = () => (
 		<path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 7v4M9 7v4" />
 	</Icon>
 );
+
+export type PixIconSet = {
+	chevronDown?: ComponentType<SVGProps<SVGSVGElement>>;
+	check?: ComponentType<SVGProps<SVGSVGElement>>;
+};
+
+const defaultIconSet: Required<PixIconSet> = {
+	chevronDown: ChevronDownIcon,
+	check: CheckIcon,
+};
+
+const IconSetContext = createContext<Required<PixIconSet>>(defaultIconSet);
+
+/**
+ * Replace the glyphs Pix draws itself (the select chevron and the selected
+ * check). Icons passed through `icon` / `iconRight` props already accept any
+ * ReactNode, so this only matters when you want a fully external icon set.
+ */
+export function PixIconProvider({
+	icons,
+	children,
+}: {
+	icons: PixIconSet;
+	children: ReactNode;
+}) {
+	const parent = useContext(IconSetContext);
+	const value = useMemo(() => ({ ...parent, ...icons }), [parent, icons]);
+
+	return (
+		<IconSetContext.Provider value={value}>{children}</IconSetContext.Provider>
+	);
+}
+
+function useIconSet() {
+	return useContext(IconSetContext);
+}
 
 /* ------------------------------------------------------------------ */
 /* Box                                                                 */
@@ -287,6 +333,7 @@ export function Select({
 }: SelectProps) {
 	const generatedId = useId();
 	const selectId = id ?? generatedId;
+	const { chevronDown: ChevronDown } = useIconSet();
 
 	return (
 		<div className="field">
@@ -307,7 +354,7 @@ export function Select({
 						</option>
 					))}
 				</select>
-				<ChevronDownIcon className="select-chevron" />
+				<ChevronDown className="select-chevron" />
 			</span>
 		</div>
 	);
@@ -340,6 +387,7 @@ export function CustomSelect({
 	const buttonRef = useRef<HTMLButtonElement>(null);
 	const listRef = useRef<HTMLUListElement>(null);
 	const id = useId();
+	const { chevronDown: ChevronDown, check: Check } = useIconSet();
 	const selected = options.find((option) => option.value === value);
 
 	useEffect(() => {
@@ -493,7 +541,7 @@ export function CustomSelect({
 					>
 						{selected?.label ?? placeholder}
 					</span>
-					<ChevronDownIcon />
+					<ChevronDown />
 				</button>
 
 				{open && (
@@ -526,7 +574,7 @@ export function CustomSelect({
 									onPointerEnter={() => setActive(index)}
 								>
 									<span>{option.label}</span>
-									{isSelected && <CheckIcon />}
+									{isSelected && <Check />}
 								</li>
 							);
 						})}

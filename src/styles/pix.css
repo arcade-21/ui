@@ -84,6 +84,7 @@
 	--pix-purple: #8867a5;
 
 	--pix-px: 2px;
+	--pix-icon-size: 20px;
 	--pix-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
 	color-scheme: dark;
@@ -383,6 +384,8 @@
 .btn svg {
 	display: block;
 	flex: none;
+	width: var(--pix-icon-size);
+	height: var(--pix-icon-size);
 	filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25));
 }
 
@@ -481,6 +484,11 @@
 	pointer-events: none;
 }
 
+.field-icon svg {
+	width: var(--pix-icon-size);
+	height: var(--pix-icon-size);
+}
+
 .input {
 	--pix-bg: var(--pix-well);
 	--pix-line: var(--pix-outline);
@@ -549,6 +557,8 @@
 	position: absolute;
 	top: 50%;
 	right: 14px;
+	width: var(--pix-icon-size);
+	height: var(--pix-icon-size);
 	color: var(--pix-gold);
 	pointer-events: none;
 	transform: translateY(-50%);
@@ -575,6 +585,8 @@
 
 .cselect-button svg {
 	flex: none;
+	width: var(--pix-icon-size);
+	height: var(--pix-icon-size);
 	color: var(--pix-gold);
 	transition: transform 280ms var(--pix-spring);
 }
@@ -636,6 +648,11 @@
 	background: var(--pix-gold);
 	color: var(--pix-paper-ink);
 	transform: none;
+}
+
+.cselect-option svg {
+	width: var(--pix-icon-size);
+	height: var(--pix-icon-size);
 }
 
 /* ------------------------------------------------------------------ */

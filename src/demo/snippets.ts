@@ -1,28 +1,23 @@
 /** @format */
 
 export const snippets = {
-	buttonVariants: `import { ArrowRightIcon, Button } from "@nicked-nicky/pix";
+	buttonVariants: `import { Button } from "@nicked-nicky/pix";
+import { ArrowRight } from "@nicked-nicky/pix-icons-react";
 
 <Button>Default</Button>
 <Button variant="primary">Primary</Button>
-<Button variant="gold" iconRight={<ArrowRightIcon />}>
+<Button variant="gold" iconRight={<ArrowRight />}>
   Cash out
 </Button>`,
 
-	buttonIcons: `import {
-  ArrowRightIcon,
-  Button,
-  CheckIcon,
-  IconButton,
-  PlusIcon,
-  TrashIcon,
-} from "@nicked-nicky/pix";
+	buttonIcons: `import { Button, IconButton } from "@nicked-nicky/pix";
+import { ArrowRight, Check, Plus, Trash } from "@nicked-nicky/pix-icons-react";
 
-<Button icon={<PlusIcon />}>New item</Button>
-<Button iconRight={<ArrowRightIcon />}>Continue</Button>
-<IconButton label="Delete item" icon={<TrashIcon />} />
-<IconButton label="Add item" icon={<PlusIcon />} variant="primary" />
-<IconButton label="Confirm" icon={<CheckIcon />} variant="gold" />`,
+<Button icon={<Plus />}>New item</Button>
+<Button iconRight={<ArrowRight />}>Continue</Button>
+<IconButton label="Delete item" icon={<Trash />} />
+<IconButton label="Add item" icon={<Plus />} variant="primary" />
+<IconButton label="Confirm" icon={<Check />} variant="gold" />`,
 
 	buttonDisabled: `import { Button } from "@nicked-nicky/pix";
 
@@ -47,42 +42,39 @@ export const snippets = {
   <p>Body copy sits on the same two-pixel rhythm.</p>
 </Box>`,
 
-	boxBase: `import { ArrowRightIcon, Box, Button, Heading } from "@nicked-nicky/pix";
+	boxBase: `import { Box, Button, Heading } from "@nicked-nicky/pix";
+import { ArrowRight } from "@nicked-nicky/pix-icons-react";
 
 <Box accent="blue" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Base box</Heading>
   <p>Dark slate, a colored top rim, and a hard offset shadow.</p>
   <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
     <Button variant="primary">Action</Button>
-    <Button variant="gold" iconRight={<ArrowRightIcon />}>
+    <Button variant="gold" iconRight={<ArrowRight />}>
       Continue
     </Button>
   </div>
 </Box>`,
 
-	boxAccent: `import {
-  Box,
-  Button,
-  Heading,
-  IconButton,
-  PlusIcon,
-} from "@nicked-nicky/pix";
+	boxAccent: `import { Box, Button, Heading, IconButton } from "@nicked-nicky/pix";
+import { Plus } from "@nicked-nicky/pix-icons-react";
 
 <Box accent="purple" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Accent box</Heading>
   <p>Swap the rim color per panel: blue, red, gold, green, or purple.</p>
   <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
-    <IconButton label="Add item" icon={<PlusIcon />} />
+    <IconButton label="Add item" icon={<Plus />} />
     <Button variant="gold">Open pack</Button>
   </div>
 </Box>`,
 
-	boxPaper: `import { Box, Button, Heading, PlusIcon } from "@nicked-nicky/pix";
+	boxPaper: `import { Box, Button, Heading } from "@nicked-nicky/pix";
+import { Plus } from "@nicked-nicky/pix-icons-react";
 
 <Box tone="inverted" accent="red" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Paper card</Heading>
   <p>Flip to a cream card face for jokers, vouchers, and bright content.</p>
-  <Button icon={<PlusIcon />}>Add item</Button>
+  <Button icon={<Plus />}>Add item</Button>
 </Box>`,
 
 	inputName: `import { Input } from "@nicked-nicky/pix";
@@ -93,13 +85,43 @@ export const snippets = {
   hint="First and last name."
 />`,
 
-	inputSearch: `import { Input, SearchIcon } from "@nicked-nicky/pix";
+	inputSearch: `import { Input } from "@nicked-nicky/pix";
+import { Search } from "@nicked-nicky/pix-icons-react";
 
 <Input
   label="Search"
   placeholder="Search components"
-  icon={<SearchIcon />}
+  icon={<Search />}
 />`,
+
+	iconSet: `import { Box, Heading, IconButton } from "@nicked-nicky/pix";
+import {
+  Bell,
+  Download,
+  Heart,
+  Play,
+  Settings,
+  Star,
+} from "@nicked-nicky/pix-icons-react";
+
+<Box accent="gold" style={{ display: "grid", gap: 16 }}>
+  <Heading level={3}>Bring your own icons</Heading>
+  <div style={{ display: "flex", flexWrap: "wrap", gap: 16 }}>
+    <IconButton label="Play" icon={<Play />} />
+    <IconButton label="Favorite" icon={<Heart />} variant="gold" />
+    <IconButton label="Star" icon={<Star />} />
+    <IconButton label="Settings" icon={<Settings />} />
+    <IconButton label="Download" icon={<Download />} variant="primary" />
+    <IconButton label="Notifications" icon={<Bell />} />
+  </div>
+</Box>`,
+
+	iconProvider: `import { PixIconProvider } from "@nicked-nicky/pix";
+import { Check, ChevronDown } from "@nicked-nicky/pix-icons-react";
+
+<PixIconProvider icons={{ check: Check, chevronDown: ChevronDown }}>
+  <App />
+</PixIconProvider>`,
 
 	inputEmail: `import { Input } from "@nicked-nicky/pix";
 

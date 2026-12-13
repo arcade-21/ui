@@ -1,6 +1,6 @@
 {
   "name": "@nicked-nicky/pix",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A springy, colorful pixel UI kit for React with a Balatro-inspired palette.",
   "license": "MIT",
   "type": "module",
@@ -69,6 +69,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@nicked-nicky/pix-icons-react": "^0.1.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

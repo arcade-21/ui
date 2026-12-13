@@ -79,12 +79,38 @@ classes for your own components.
 `Option` is `{ value: string; label: string }`. `SectionHeading` renders a
 numbered title such as `<SectionHeading index="01">Buttons</SectionHeading>`.
 
-Icons are exported as small SVG components: `PlusIcon`, `SearchIcon`,
+A small set of icons ships with the kit: `PlusIcon`, `SearchIcon`,
 `ArrowRightIcon`, `ChevronDownIcon`, `CheckIcon`, and `TrashIcon`. Each accepts
-standard SVG props.
+standard SVG props. They are optional — icon props accept any `ReactNode`, so
+you can use your own set.
 
 `Button` without children renders as a square icon button; `IconButton` is a
 labelled convenience wrapper around that.
+
+### External icons
+
+The showcase uses
+[`@nicked-nicky/pix-icons-react`](https://www.npmjs.com/package/@nicked-nicky/pix-icons-react),
+a companion set of 158 pixel icons. Any icon component works the same way:
+
+```tsx
+import { Button } from "@nicked-nicky/pix";
+import { Plus } from "@nicked-nicky/pix-icons-react";
+
+<Button icon={<Plus />}>Add item</Button>;
+```
+
+Pix draws two glyphs itself: the select chevron and the selected check. Swap
+those globally with `PixIconProvider`, without touching the components:
+
+```tsx
+import { PixIconProvider } from "@nicked-nicky/pix";
+import { Check, ChevronDown } from "@nicked-nicky/pix-icons-react";
+
+<PixIconProvider icons={{ check: Check, chevronDown: ChevronDown }}>
+  <App />
+</PixIconProvider>;
+```
 
 ## Theming
 
