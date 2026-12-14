@@ -81,14 +81,14 @@ git switch pre                 # untouched snapshot, at any time
 - [ ] Initial version: `0.1.0` (recommended for first publish) or `1.0.0`.
 - [ ] Package format: ESM-only (recommended) or ESM + CJS.
 - [ ] CSS usage: auto-imported by the package, or explicit
-      `import "@nicked-nicky/pix/styles.css"` (recommended).
+      `import "@arcade-21/ui/styles.css"` (recommended).
 - [ ] Tiny5 font: vendor the woff2 in the package (OFL), keep it optional,
       or demo-only with a monospace fallback. **Current risk:** the demo loads it
       from Google Fonts.
 - [ ] Source layout: keep the single `src/ui.tsx` module, or split per component
       (`Button.tsx`, `Box.tsx`, …).
-- [ ] GitHub owner/repo: `nicked-nicky/pix`? This fixes the Pages URL
-      (`https://nicked-nicky.github.io/pix/`).
+- [ ] GitHub owner/repo: `arcade-21/ui`. This fixes the Pages URL
+      (`https://arcade-21.github.io/ui/`).
 - [ ] React peer range: `>=18` (recommended; `useId` needs 18+) or `^19`.
 - [ ] Keep or drop the three `@vitejs/devtools*` dev dependencies.
 
@@ -116,7 +116,7 @@ Ordered by risk. Nothing here is a redesign — the visual result stays as-is.
 7. **CI.** `npm ci` → lint → typecheck → build → `npm pack --dry-run`.
 8. **Release.** Tag-driven publish with npm provenance (trusted publishing or
    `NPM_TOKEN`) and `--access public`.
-9. **Pages.** Build the demo with `base: "/pix/"`, upload artifact, deploy via
+9. **Pages.** Build the demo with `base: "/ui/"`, upload artifact, deploy via
    `actions/deploy-pages`; set Pages source to GitHub Actions.
 10. **Hygiene.** Add `LICENSE`; `.gitattributes` with `* text=auto` to stop
     CRLF noise; drop unused devtools deps; confirm tarball contents.

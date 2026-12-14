@@ -1,8 +1,8 @@
 /** @format */
 
 export const snippets = {
-	buttonVariants: `import { Button } from "@nicked-nicky/pix";
-import { ArrowRight } from "@nicked-nicky/pix-icons-react";
+	buttonVariants: `import { Button } from "@arcade-21/ui";
+import { ArrowRight } from "@arcade-21/icons";
 
 <Button>Default</Button>
 <Button variant="primary">Primary</Button>
@@ -10,8 +10,8 @@ import { ArrowRight } from "@nicked-nicky/pix-icons-react";
   Cash out
 </Button>`,
 
-	buttonIcons: `import { Button, IconButton } from "@nicked-nicky/pix";
-import { ArrowRight, Check, Plus, Trash } from "@nicked-nicky/pix-icons-react";
+	buttonIcons: `import { Button, IconButton } from "@arcade-21/ui";
+import { ArrowRight, Check, Plus, Trash } from "@arcade-21/icons";
 
 <Button icon={<Plus />}>New item</Button>
 <Button iconRight={<ArrowRight />}>Continue</Button>
@@ -19,14 +19,14 @@ import { ArrowRight, Check, Plus, Trash } from "@nicked-nicky/pix-icons-react";
 <IconButton label="Add item" icon={<Plus />} variant="primary" />
 <IconButton label="Confirm" icon={<Check />} variant="gold" />`,
 
-	buttonDisabled: `import { Button } from "@nicked-nicky/pix";
+	buttonDisabled: `import { Button } from "@arcade-21/ui";
 
 <Button disabled>Disabled</Button>
 <Button variant="primary" disabled>
   Disabled
 </Button>`,
 
-	headings: `import { Box, Heading } from "@nicked-nicky/pix";
+	headings: `import { Box, Heading } from "@arcade-21/ui";
 
 <Box accent="gold" style={{ display: "grid", gap: 16 }}>
   <Heading level={1} variant="display">
@@ -42,8 +42,8 @@ import { ArrowRight, Check, Plus, Trash } from "@nicked-nicky/pix-icons-react";
   <p>Body copy sits on the same two-pixel rhythm.</p>
 </Box>`,
 
-	boxBase: `import { Box, Button, Heading } from "@nicked-nicky/pix";
-import { ArrowRight } from "@nicked-nicky/pix-icons-react";
+	boxBase: `import { Box, Button, Heading } from "@arcade-21/ui";
+import { ArrowRight } from "@arcade-21/icons";
 
 <Box accent="blue" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Base box</Heading>
@@ -56,8 +56,8 @@ import { ArrowRight } from "@nicked-nicky/pix-icons-react";
   </div>
 </Box>`,
 
-	boxAccent: `import { Box, Button, Heading, IconButton } from "@nicked-nicky/pix";
-import { Plus } from "@nicked-nicky/pix-icons-react";
+	boxAccent: `import { Box, Button, Heading, IconButton } from "@arcade-21/ui";
+import { Plus } from "@arcade-21/icons";
 
 <Box accent="purple" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Accent box</Heading>
@@ -68,8 +68,8 @@ import { Plus } from "@nicked-nicky/pix-icons-react";
   </div>
 </Box>`,
 
-	boxPaper: `import { Box, Button, Heading } from "@nicked-nicky/pix";
-import { Plus } from "@nicked-nicky/pix-icons-react";
+	boxPaper: `import { Box, Button, Heading } from "@arcade-21/ui";
+import { Plus } from "@arcade-21/icons";
 
 <Box tone="inverted" accent="red" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Paper card</Heading>
@@ -77,7 +77,7 @@ import { Plus } from "@nicked-nicky/pix-icons-react";
   <Button icon={<Plus />}>Add item</Button>
 </Box>`,
 
-	inputName: `import { Input } from "@nicked-nicky/pix";
+	inputName: `import { Input } from "@arcade-21/ui";
 
 <Input
   label="Name"
@@ -85,8 +85,8 @@ import { Plus } from "@nicked-nicky/pix-icons-react";
   hint="First and last name."
 />`,
 
-	inputSearch: `import { Input } from "@nicked-nicky/pix";
-import { Search } from "@nicked-nicky/pix-icons-react";
+	inputSearch: `import { Input } from "@arcade-21/ui";
+import { Search } from "@arcade-21/icons";
 
 <Input
   label="Search"
@@ -94,7 +94,7 @@ import { Search } from "@nicked-nicky/pix-icons-react";
   icon={<Search />}
 />`,
 
-	iconSet: `import { Box, Heading, IconButton } from "@nicked-nicky/pix";
+	iconSet: `import { Box, Heading, IconButton } from "@arcade-21/ui";
 import {
   Bell,
   Download,
@@ -102,7 +102,7 @@ import {
   Play,
   Settings,
   Star,
-} from "@nicked-nicky/pix-icons-react";
+} from "@arcade-21/icons";
 
 <Box accent="gold" style={{ display: "grid", gap: 16 }}>
   <Heading level={3}>Bring your own icons</Heading>
@@ -116,14 +116,14 @@ import {
   </div>
 </Box>`,
 
-	iconProvider: `import { PixIconProvider } from "@nicked-nicky/pix";
-import { Check, ChevronDown } from "@nicked-nicky/pix-icons-react";
+	iconProvider: `import { ArcadeIconProvider } from "@arcade-21/ui";
+import { Check, ChevronDown } from "@arcade-21/icons";
 
-<PixIconProvider icons={{ check: Check, chevronDown: ChevronDown }}>
+<ArcadeIconProvider icons={{ check: Check, chevronDown: ChevronDown }}>
   <App />
-</PixIconProvider>`,
+</ArcadeIconProvider>`,
 
-	inputEmail: `import { Input } from "@nicked-nicky/pix";
+	inputEmail: `import { Input } from "@arcade-21/ui";
 
 <Input
   label="Email"
@@ -131,7 +131,7 @@ import { Check, ChevronDown } from "@nicked-nicky/pix-icons-react";
   error="Enter a valid email address."
 />`,
 
-	select: `import { Select } from "@nicked-nicky/pix";
+	select: `import { Select } from "@arcade-21/ui";
 
 const frameworks = [
   { value: "react", label: "React" },
@@ -142,7 +142,7 @@ const frameworks = [
 <Select label="Framework" options={frameworks} defaultValue="react" />`,
 
 	customSelect: `import { useState } from "react";
-import { CustomSelect } from "@nicked-nicky/pix";
+import { CustomSelect } from "@arcade-21/ui";
 
 const fruits = [
   { value: "apple", label: "Apple" },
@@ -164,22 +164,22 @@ export function FruitPicker() {
   );
 }`,
 
-	checkboxes: `import { Checkbox } from "@nicked-nicky/pix";
+	checkboxes: `import { Checkbox } from "@arcade-21/ui";
 
 <Checkbox label="Email updates" defaultChecked />
 <Checkbox label="Product news" />
 <Checkbox label="Disabled option" disabled />`,
 
-	radios: `import { Radio } from "@nicked-nicky/pix";
+	radios: `import { Radio } from "@arcade-21/ui";
 
 <Radio name="size" value="s" label="Small" />
 <Radio name="size" value="m" label="Medium" defaultChecked />
 <Radio name="size" value="l" label="Large" />`,
 
-	install: "npm install @nicked-nicky/pix",
+	install: "npm install @arcade-21/ui",
 
-	usage: `import "@nicked-nicky/pix/styles.css";
-import { Box, Button } from "@nicked-nicky/pix";
+	usage: `import "@arcade-21/ui/styles.css";
+import { Box, Button } from "@arcade-21/ui";
 
 export function Example() {
   return (

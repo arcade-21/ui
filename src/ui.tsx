@@ -34,11 +34,18 @@ export type Option = { value: string; label: string };
 /* Icons                                                               */
 /* ------------------------------------------------------------------ */
 
-function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
+export type IconProps = SVGProps<SVGSVGElement> & {
+	/** Width and height in pixels. Defaults to 16. */
+	size?: number | string;
+};
+
+const defaultIconSize = 16;
+
+function Icon({ size = defaultIconSize, children, ...props }: IconProps) {
 	return (
 		<svg
-			width="20"
-			height="20"
+			width={size}
+			height={size}
 			viewBox="0 0 16 16"
 			fill="none"
 			stroke="currentColor"
@@ -53,64 +60,68 @@ function Icon({ children, ...props }: SVGProps<SVGSVGElement>) {
 	);
 }
 
-export const PlusIcon = () => (
-	<Icon>
+export const PlusIcon = (props: IconProps) => (
+	<Icon {...props}>
 		<path d="M8 2v12M2 8h12" />
 	</Icon>
 );
 
-export const SearchIcon = () => (
-	<Icon>
+export const SearchIcon = (props: IconProps) => (
+	<Icon {...props}>
 		<path d="M3 3h6v6H3zM8 8l5 5" />
 	</Icon>
 );
 
-export const ArrowRightIcon = () => (
-	<Icon>
+export const ArrowRightIcon = (props: IconProps) => (
+	<Icon {...props}>
 		<path d="M2 8h11M9 4l4 4-4 4" />
 	</Icon>
 );
 
-export const ChevronDownIcon = (props: SVGProps<SVGSVGElement>) => (
+export const ChevronDownIcon = (props: IconProps) => (
 	<Icon {...props}>
 		<path d="M3 6l5 5 5-5" />
 	</Icon>
 );
 
-export const CheckIcon = () => (
-	<Icon>
+export const CheckIcon = (props: IconProps) => (
+	<Icon {...props}>
 		<path d="M3 8l3 3 7-7" />
 	</Icon>
 );
 
-export const TrashIcon = () => (
-	<Icon>
+export const TrashIcon = (props: IconProps) => (
+	<Icon {...props}>
 		<path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 7v4M9 7v4" />
 	</Icon>
 );
 
-export type PixIconSet = {
-	chevronDown?: ComponentType<SVGProps<SVGSVGElement>>;
-	check?: ComponentType<SVGProps<SVGSVGElement>>;
+export type ArcadeIconSet = {
+	chevronDown?: ComponentType<IconProps>;
+	check?: ComponentType<IconProps>;
 };
 
-const defaultIconSet: Required<PixIconSet> = {
+/** @deprecated Use `ArcadeIconSet`. */
+export type PixIconSet = ArcadeIconSet;
+
+const defaultIconSet: Required<ArcadeIconSet> = {
 	chevronDown: ChevronDownIcon,
 	check: CheckIcon,
 };
 
-const IconSetContext = createContext<Required<PixIconSet>>(defaultIconSet);
+const IconSetContext = createContext<Required<ArcadeIconSet>>(defaultIconSet);
 
 /**
- * Replace the glyphs Pix draws itself (the select chevron and the selected
- * check). Icons passed through `icon` / `iconRight` props already accept any
- * ReactNode, so this only matters when you want a fully external icon set.
+ * Replace the glyphs Arcade 21 UI draws itself (the select chevron and the
+ * selected check). Icons passed through `icon` / `iconRight` props already
+ * accept any ReactNode, so this only matters when you want a fully external
+ * icon set.
  */
-export function PixIconProvider({
+export function ArcadeIconProvider({
 	icons,
 	children,
 }: {
-	icons: PixIconSet;
+	icons: ArcadeIconSet;
 	children: ReactNode;
 }) {
 	const parent = useContext(IconSetContext);
@@ -120,6 +131,9 @@ export function PixIconProvider({
 		<IconSetContext.Provider value={value}>{children}</IconSetContext.Provider>
 	);
 }
+
+/** @deprecated Use `ArcadeIconProvider`. */
+export const PixIconProvider = ArcadeIconProvider;
 
 function useIconSet() {
 	return useContext(IconSetContext);

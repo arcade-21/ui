@@ -1,37 +1,38 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/nicked-nicky/pix/main/public/favicon.svg" width="72" height="72" alt="Pix logo" />
+<img src="https://raw.githubusercontent.com/arcade-21/ui/main/public/logo.svg" width="260" alt="Arcade 21 UI" />
 
-<h1>Pix</h1>
-
-<p><strong>A springy, pixel UI kit for React.</strong><br />
+<p><strong>Arcade 21's springy, pixel UI kit for React.</strong><br />
 Balatro-inspired palette, stepped borders, hard shadows, and components you can
 re-skin with CSS variables.</p>
 
 <p>
-  <a href="https://www.npmjs.com/package/@nicked-nicky/pix"><img src="https://img.shields.io/npm/v/@nicked-nicky/pix?style=flat-square&labelColor=0b1415&color=f3b958" alt="npm version" /></a>
-  <a href="https://www.npmjs.com/package/@nicked-nicky/pix"><img src="https://img.shields.io/npm/dm/@nicked-nicky/pix?style=flat-square&labelColor=0b1415&color=4bc292" alt="npm downloads" /></a>
-  <a href="https://github.com/nicked-nicky/pix/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/nicked-nicky/pix/ci.yml?style=flat-square&labelColor=0b1415&color=009dff" alt="CI status" /></a>
-  <a href="https://github.com/nicked-nicky/pix/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@nicked-nicky/pix?style=flat-square&labelColor=0b1415&color=8867a5" alt="MIT license" /></a>
+  <a href="https://www.npmjs.com/package/@arcade-21/ui"><img src="https://img.shields.io/npm/v/@arcade-21/ui?style=flat-square&labelColor=0b1415&color=f3b958" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/@arcade-21/ui"><img src="https://img.shields.io/npm/dm/@arcade-21/ui?style=flat-square&labelColor=0b1415&color=4bc292" alt="npm downloads" /></a>
+  <a href="https://github.com/arcade-21/ui/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/arcade-21/ui/ci.yml?style=flat-square&labelColor=0b1415&color=009dff" alt="CI status" /></a>
+  <a href="https://github.com/arcade-21/ui/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@arcade-21/ui?style=flat-square&labelColor=0b1415&color=8867a5" alt="MIT license" /></a>
 </p>
 
 <p>
-  <a href="https://nicked-nicky.github.io/pix/"><img src="https://img.shields.io/badge/OPEN_THE_SHOWCASE-f3b958?style=for-the-badge&labelColor=0b1415" alt="Open the showcase" /></a>
+  <a href="https://arcade-21.github.io/ui/"><img src="https://img.shields.io/badge/OPEN_THE_SHOWCASE-f3b958?style=for-the-badge&labelColor=0b1415" alt="Open the showcase" /></a>
 </p>
 
 </div>
 
 ## Features
 
-- **Small** — ~7 kB JavaScript and ~15 kB CSS before gzip. Tiny5 ships with the package, so there is no font request at runtime.
+- **Small** — ~9 kB JavaScript and ~15 kB CSS before gzip. Tiny5 ships with the package, so there is no font request at runtime.
 - **Accessible** — real `<button>`, `<input>` and `<label>` elements, visible focus rings, keyboard support in the custom select, and reduced-motion fallbacks.
 - **Typed** — written in TypeScript; declarations are included.
 - **Themeable** — every surface is driven by `--pix-*` custom properties, so you can restyle the kit or build your own components on the same theme.
 
+The `pix` prefix on tokens and utility classes is retained from the original
+release for compatibility with existing themes and stylesheets.
+
 ## Install
 
 ```sh
-npm install @nicked-nicky/pix
+npm install @arcade-21/ui
 ```
 
 React 18 or newer is required as a peer dependency.
@@ -41,8 +42,8 @@ React 18 or newer is required as a peer dependency.
 Import the stylesheet once where your app mounts, then use the components:
 
 ```tsx
-import "@nicked-nicky/pix/styles.css";
-import { Box, Button, Heading, Input, PlusIcon } from "@nicked-nicky/pix";
+import "@arcade-21/ui/styles.css";
+import { Box, Button, Heading, Input, PlusIcon } from "@arcade-21/ui";
 
 export function App() {
   return (
@@ -81,36 +82,47 @@ numbered title such as `<SectionHeading index="01">Buttons</SectionHeading>`.
 
 A small set of icons ships with the kit: `PlusIcon`, `SearchIcon`,
 `ArrowRightIcon`, `ChevronDownIcon`, `CheckIcon`, and `TrashIcon`. Each accepts
-standard SVG props. They are optional — icon props accept any `ReactNode`, so
-you can use your own set.
+standard SVG props plus a `size` prop (defaults to 16). They are optional — icon
+props accept any `ReactNode`, so you can use your own set.
 
 `Button` without children renders as a square icon button; `IconButton` is a
 labelled convenience wrapper around that.
 
+The kit never sizes icons for you: whatever an icon renders at is what the
+button shows. Built-in icons default to 16px and accept `size`. External icons
+size themselves too (`@arcade-21/icons` defaults to 16 and accepts `size`), so
+scale them yourself:
+
+```tsx
+<Button iconRight={<ArrowRight size={20} />}>Continue</Button>
+```
+
 ### External icons
 
 The showcase uses
-[`@nicked-nicky/pix-icons-react`](https://www.npmjs.com/package/@nicked-nicky/pix-icons-react),
-a companion set of 158 pixel icons. Any icon component works the same way:
+[`@arcade-21/icons`](https://www.npmjs.com/package/@arcade-21/icons), a
+companion set of 158 pixel icons. Any icon component works the same way:
 
 ```tsx
-import { Button } from "@nicked-nicky/pix";
-import { Plus } from "@nicked-nicky/pix-icons-react";
+import { Button } from "@arcade-21/ui";
+import { Plus } from "@arcade-21/icons";
 
 <Button icon={<Plus />}>Add item</Button>;
 ```
 
-Pix draws two glyphs itself: the select chevron and the selected check. Swap
-those globally with `PixIconProvider`, without touching the components:
+Arcade 21 UI draws two glyphs itself: the select chevron and the selected check.
+Swap those globally with `ArcadeIconProvider`, without touching the components:
 
 ```tsx
-import { PixIconProvider } from "@nicked-nicky/pix";
-import { Check, ChevronDown } from "@nicked-nicky/pix-icons-react";
+import { ArcadeIconProvider } from "@arcade-21/ui";
+import { Check, ChevronDown } from "@arcade-21/icons";
 
-<PixIconProvider icons={{ check: Check, chevronDown: ChevronDown }}>
+<ArcadeIconProvider icons={{ check: Check, chevronDown: ChevronDown }}>
   <App />
-</PixIconProvider>;
+</ArcadeIconProvider>;
 ```
+
+`PixIconProvider` is still exported as a deprecated alias for existing code.
 
 ## Theming
 
@@ -190,13 +202,13 @@ copied to `dist/pix.css` by `scripts/copy-css.mjs`.
   <a href="#components">Components</a> ·
   <a href="#theming">Theming</a> ·
   <a href="#development">Development</a> ·
-  <a href="https://nicked-nicky.github.io/pix/">Showcase</a> ·
-  <a href="https://www.npmjs.com/package/@nicked-nicky/pix">npm</a> ·
-  <a href="https://github.com/nicked-nicky/pix">GitHub</a> ·
-  <a href="https://github.com/nicked-nicky/pix/issues">Issues</a> ·
-  <a href="https://github.com/nicked-nicky/pix/releases">Releases</a>
+  <a href="https://arcade-21.github.io/ui/">Showcase</a> ·
+  <a href="https://www.npmjs.com/package/@arcade-21/ui">npm</a> ·
+  <a href="https://github.com/arcade-21/ui">GitHub</a> ·
+  <a href="https://github.com/arcade-21/ui/issues">Issues</a> ·
+  <a href="https://github.com/arcade-21/ui/releases">Releases</a>
 </p>
 
 ## Acknowledgements
 
-- **Tiny5** by [Stefan Schmidt](https://www.stefanschmidtart.com/) — [Google Fonts](https://fonts.google.com/specimen/Tiny5) · [source](https://github.com/Gissio/font_Tiny5) · [OFL](https://github.com/nicked-nicky/pix/blob/main/LICENSES/Tiny5-OFL.txt)
+- **Tiny5** by [Stefan Schmidt](https://www.stefanschmidtart.com/) — [Google Fonts](https://fonts.google.com/specimen/Tiny5) · [source](https://github.com/Gissio/font_Tiny5) · [OFL](https://github.com/arcade-21/ui/blob/main/LICENSES/Tiny5-OFL.txt)

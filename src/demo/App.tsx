@@ -1,30 +1,30 @@
 /** @format */
 
+import {
+    ArrowRight,
+    Bell,
+    Check,
+    Download,
+    Heart,
+    Play,
+    Plus,
+    Search,
+    Settings,
+    Star,
+    Trash,
+} from "@arcade-21/icons";
 import { useState } from "react";
 import {
-	ArrowRight,
-	Bell,
-	Check,
-	Download,
-	Heart,
-	Play,
-	Plus,
-	Search,
-	Settings,
-	Star,
-	Trash,
-} from "@nicked-nicky/pix-icons-react";
-import {
-	Box,
-	Button,
-	Checkbox,
-	CustomSelect,
-	Heading,
-	IconButton,
-	Input,
-	Radio,
-	SectionHeading,
-	Select,
+    Box,
+    Button,
+    Checkbox,
+    CustomSelect,
+    Heading,
+    IconButton,
+    Input,
+    Radio,
+    SectionHeading,
+    Select,
 } from "../index";
 import { Demo } from "./Demo";
 import { snippets } from "./snippets";
@@ -56,16 +56,17 @@ function App() {
 	return (
 		<main className="page">
 			<header className="page-head">
-				<span className="eyebrow">React UI Kit:</span>
+				<span className="eyebrow">Presenting:</span>
 				<img
 					className="logo"
 					src={`${import.meta.env.BASE_URL}logo.svg`}
-					alt="Pixel kit"
+					alt="Arcade 21 UI"
 				/>
 				<p className="lead">
-					A springy, candy-colored component set built on the stepped
-					pixel style — Balatro palette, hard shadows, and a little
-					too much juice.
+					Arcade 21&apos;s springy, candy-colored component set built
+					on the stepped pixel style — hard shadows, and a little too
+					much juice. Heavily inspired by Balatro, old arcade machines
+					and cozy 2D feel.
 				</p>
 				<a
 					className="scroll-cue"
@@ -232,7 +233,9 @@ function App() {
 
 			<section className="section">
 				<div className="section-head">
-					<SectionHeading index="04">Inputs &amp; choices</SectionHeading>
+					<SectionHeading index="04">
+						Inputs &amp; choices
+					</SectionHeading>
 				</div>
 				<div className="grid">
 					<Box
@@ -346,8 +349,7 @@ function App() {
 							<Heading level={3}>Bring your own icons</Heading>
 							<p className="copy">
 								Icon slots accept any ReactNode. This showcase
-								uses @nicked-nicky/pix-icons-react for every
-								glyph.
+								uses @arcade-21/icons for every glyph.
 							</p>
 							<div className="row">
 								<IconButton
@@ -385,7 +387,9 @@ function App() {
 						<Box
 							className="stack"
 							accent="blue">
-							<Heading level={3}>Swap the built-in glyphs</Heading>
+							<Heading level={3}>
+								Swap the built-in glyphs
+							</Heading>
 							<p className="copy">
 								The select chevron and selected check come from
 								the icon provider.
@@ -414,8 +418,8 @@ function App() {
 							accent="green">
 							<Heading level={3}>Install from npm</Heading>
 							<p className="copy">
-								Add Pix to your React project, then import the
-								stylesheet once.
+								Add Arcade 21 UI to your React project, then
+								import the stylesheet once.
 							</p>
 							<pre className="code-block">
 								<code>{snippets.install}</code>
@@ -442,33 +446,33 @@ function App() {
 			</section>
 
 			<footer className="page-foot">
-				<p className="foot-note">MIT © nicked-nicky</p>
+				<p className="foot-note">MIT © Arcade 21</p>
 				<nav
 					className="foot-links"
 					aria-label="GitHub links">
 					<a
-						href="https://github.com/nicked-nicky/pix"
+						href="https://github.com/arcade-21/ui"
 						target="_blank"
 						rel="noreferrer">
 						GitHub
 					</a>
 					<a
-						href="https://github.com/nicked-nicky/pix/issues"
+						href="https://github.com/arcade-21/ui/issues"
 						target="_blank"
 						rel="noreferrer">
 						Issues
 					</a>
 					<a
-						href="https://github.com/nicked-nicky/pix/releases"
+						href="https://github.com/arcade-21/ui/releases"
 						target="_blank"
 						rel="noreferrer">
 						Releases
 					</a>
 					<a
-						href="https://github.com/nicked-nicky"
+						href="https://github.com/arcade-21"
 						target="_blank"
 						rel="noreferrer">
-						@nicked-nicky
+						@arcade-21
 					</a>
 				</nav>
 			</footer>
